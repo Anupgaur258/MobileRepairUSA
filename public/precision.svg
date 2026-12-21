@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680">
+<defs>
+<radialGradient id="bg" cx=".36" cy=".36" r=".85"><stop stop-color="#2969da"/><stop offset=".6" stop-color="#071a3d"/><stop offset="1" stop-color="#020713"/></radialGradient>
+<linearGradient id="steel" x2="1" y2=".35"><stop stop-color="#21324f"/><stop offset=".2" stop-color="#e4f5ff"/><stop offset=".36" stop-color="#4d688b"/><stop offset=".65" stop-color="#0c1932"/><stop offset=".92" stop-color="#87b5e8"/><stop offset="1" stop-color="#243754"/></linearGradient>
+<linearGradient id="blue" x2=".65" y2="1"><stop stop-color="#92d7ff"/><stop offset=".26" stop-color="#295caa"/><stop offset=".85" stop-color="#071834"/><stop offset="1" stop-color="#408dff"/></linearGradient>
+<radialGradient id="lens"><stop stop-color="#6d94fa"/><stop offset=".17" stop-color="#0a0c21"/><stop offset=".43" stop-color="#0e1e4a"/><stop offset=".48" stop-color="#080912"/><stop offset=".82" stop-color="#02050c"/><stop offset=".93" stop-color="#20324e"/><stop offset="1" stop-color="#090c14"/></radialGradient>
+<linearGradient id="wave" x2=".9" y2=".7"><stop stop-color="#06112c"/><stop offset=".42" stop-color="#0247ff"/><stop offset=".55" stop-color="#82edff"/><stop offset=".59" stop-color="#274dff"/><stop offset=".88" stop-color="#000522"/></linearGradient>
+<clipPath id="screen"><rect x="9" y="9" width="256" height="532" rx="43"/></clipPath>
+<g id="cam"><circle r="42" fill="url(#steel)" stroke="#131e32"/><circle r="38" fill="url(#lens)"/><circle cx="-8" cy="-8" r="5" fill="#90d5ff" opacity=".45"/><path d="M-25 17Q-6 42 22 20" stroke="#a2dfff" opacity=".4" fill="none"/></g>
+<rect id="body" width="274" height="550" rx="52"/>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="1" fill="#bbdaff" opacity=".35"/></pattern>
+</defs>
+<rect width="800" height="680" fill="url(#bg)"/><rect width="800" height="680" fill="url(#dots)"/>
+<g transform="translate(60 120) rotate(-20)"><use href="#body" x="-9" y="6" fill="url(#steel)"/><use href="#body" fill="url(#blue)" stroke="#bde8ff" stroke-width="2"/>
+<rect x="17" y="16" width="177" height="193" rx="43" fill="url(#blue)" stroke="#9fcdf7" stroke-width="2"/>
+<use href="#cam" x="66" y="67"/><use href="#cam" x="66" y="157"/><use href="#cam" x="147" y="111"/><circle cx="147" cy="48" r="15" fill="#fff6df"/><circle cx="147" cy="175" r="14" fill="#061127"/>
+<rect x="-12" y="182" width="5" height="75" rx="2" fill="url(#steel)"/></g>
+<g transform="translate(434 42) rotate(16)"><use href="#body" x="11" y="5" fill="url(#steel)"/><use href="#body" fill="#040710" stroke="url(#steel)" stroke-width="4"/>
+<g clip-path="url(#screen)"><rect width="274" height="550" fill="url(#wave)"/><ellipse cx="4" cy="206" rx="228" ry="124" fill="url(#wave)" transform="rotate(-46 4 206)" stroke="#abfaff"/><ellipse cx="240" cy="406" rx="264" ry="124" fill="url(#wave)" transform="rotate(-48 240 406)" stroke="#a0dcff"/><ellipse cx="190" cy="525" rx="240" ry="108" fill="url(#wave)" transform="rotate(-54 190 525)" stroke="#26a2ff"/></g>
+<rect x="91" y="21" width="92" height="26" rx="13"/><circle cx="170" cy="34" r="7" fill="url(#lens)"/><rect x="281" y="154" width="5" height="69" rx="2" fill="url(#steel)"/></g></svg>

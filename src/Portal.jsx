@@ -1,0 +1,439 @@
+﻿import { useState } from "react";
+import "./portal.css";
+import { articles, devices } from "./shop.js";
+function Login({ run }) {
+  const [register, toggle] = useState(false);
+  return (
+    <form
+      className="fx"
+      onSubmit={(e) => {
+        e.preventDefault();
+        run(
+          register ? "register" : "login",
+          Object.fromEntries(new FormData(e.target)),
+        );
+      }}
+    >
+      <h3>{register ? "Create your account" : "Customer sign in"}</h3>
+      <label>
+        Email
+        <input name="email" type="email" required />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          minLength={10}
+          placeholder="10 characters minimum"
+          required
+        />
+      </label>
+      <button>{register ? "Register" : "Sign in"}</button>
+      <button type="button" className="soft" onClick={() => toggle(!register)}>
+        {register
+          ? "Already registered? Sign in"
+          : "New customer? Create account"}
+      </button>
+    </form>
+  );
+}
+function Schedule({ slots }) {
+  const [date, set] = useState("");
+  const days = [...new Set(slots.map((s) => s.slice(0, 10)))];
+  const current = days.includes(date) ? date : days[0];
+  return (
+    <>
+      <label>
+        Appointment calendar · Tacoma
+        <input
+          type="date"
+          min={days[0]}
+          max={days.at(-1)}
+          value={current || ""}
+          onChange={(e) => {
+            if (days.includes(e.target.value)) set(e.target.value);
+            else
+              window.alert(
+                "No openings on this date. Please select an available date below.",
+              );
+          }}
+        />
+        Available dates
+        <select
+          required
+          value={current || ""}
+          onChange={(e) => set(e.target.value)}
+        >
+          {days.map((d) => (
+            <option value={d} key={d}>
+              {new Date(d + "T12:00").toLocaleDateString("en-US", {
+                weekday: "short",
+                month: "short",
+                day: "numeric",
+              })}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="hours" key={current}>
+        {slots
+          .filter((s) => s.startsWith(current))
+          .map((s) => (
+            <label key={s}>
+              <input type="radio" name="slot" value={s} required />
+              <span>{s.slice(-5)}</span>
+            </label>
+          ))}
+        {!current && "No available slots"}
+      </div>
+    </>
+  );
+}
+export function Booking({ store, device, setDevice, service, setService }) {
+  const { shop, run } = store;
+  const [model, select] = useState(""),
+    [pickup, toggle] = useState(false);
+  const selected = devices[device].includes(model) ? model : devices[device][0];
+  const item = shop.services.find((s) => s.id === service) || shop.services[0];
+  return (
+    <div className="booking-form fx">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const fields = Object.fromEntries(new FormData(e.target));
+          run(
+            "book",
+            {
+              ...fields,
+              device,
+              model: fields.custom || selected,
+              service: item?.id,
+            },
+            (result) =>
+              location.assign(
+                "/tracking?booked=" + encodeURIComponent(result.id),
+              ),
+          );
+        }}
+      >
+        <div className="pair">
+          <label>
+            Device
+            <select
+              value={device}
+              onChange={(e) => {
+                setDevice(e.target.value);
+                select("");
+              }}
+            >
+              {Object.keys(devices).map((d) => (
+                <option key={d}>{d}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Model
+            <select value={selected} onChange={(e) => select(e.target.value)}>
+              {devices[device].map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {selected === "Other" && (
+          <label>
+            Model name
+            <input name="custom" required />
+          </label>
+        )}
+        <label>
+          Storage
+          <select name="storage" required defaultValue="">
+            <option disabled value="">
+              Choose capacity
+            </option>
+            {[
+              "32 GB",
+              "64 GB",
+              "128 GB",
+              "256 GB",
+              "512 GB",
+              "1 TB",
+              "2 TB",
+              "Other / Unsure",
+            ].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </label>
+        <small>
+          Choose the closest match. Models and capacities are subject to
+          confirmation.
+        </small>
+        <label>
+          Repair needed
+          <select
+            value={item?.id || ""}
+            onChange={(e) => setService(e.target.value)}
+            required
+          >
+            {shop.services.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        {item && (
+          <div className="estimate">
+            {item.image && <img src={item.image} alt="" />}
+            <strong>From ${item.amount}</strong> {item.description}
+          </div>
+        )}
+        <Schedule slots={shop.slots} />
+        <label>
+          Handoff
+          <select
+            name="method"
+            onChange={(e) => toggle(e.target.value === "Pickup")}
+          >
+            <option>Drop-off</option>
+            <option>Pickup</option>
+          </select>
+        </label>
+        {pickup && (
+          <label>
+            Tacoma pickup address
+            <input name="address" required />
+          </label>
+        )}
+        <label>
+          Full name
+          <input name="name" required />
+        </label>
+        <label>
+          Phone
+          <input name="phone" type="tel" required placeholder="+1…" />
+        </label>
+        <label>
+          <input type="checkbox" name="sms" /> Send SMS updates
+        </label>
+        <label>
+          <input type="checkbox" name="whatsapp" /> Send WhatsApp updates
+        </label>
+        <label>
+          <input type="checkbox" required name="authorized" /> I authorize
+          inspection and accept the{" "}
+          <a href="/terms" target="_blank" rel="noreferrer">
+            booking terms
+          </a>
+          . I’ll approve repair costs separately.
+        </label>
+        {shop.payments && item && (
+          <label>
+            <input type="checkbox" name="deposit" /> Pay a $
+            {Math.min(25, item.amount).toFixed(2)} deposit through Stripe after
+            reserving my slot. This counts toward my final bill.
+          </label>
+        )}
+        {shop.staff ? (
+          <a href="/admin">Open the staff dashboard</a>
+        ) : shop.email ? (
+          <button>Request appointment →</button>
+        ) : (
+          <p>Sign in below to submit your request.</p>
+        )}
+      </form>
+      {!shop.email && <Login run={run} />}
+    </div>
+  );
+}
+function Repair({ j, shop, run }) {
+  const act = (a, x) => run(a, { ...x, id: j.id });
+  const paid = j.payments.reduce((s, p) => s + p.cents, 0) / 100;
+  const invoice = [
+    "FIXTRIX • Tacoma, WA",
+    j.quote ? "Invoice" : "Estimate",
+    j.id,
+    j.name,
+    j.email,
+    j.model,
+    j.storage,
+    j.issue,
+    j.slot + " PT",
+    "Total $" + (j.quote ?? j.estimate),
+    ...j.payments.map((p) => p.at + " Receipt " + p.id + " $" + p.cents / 100),
+    "Net paid $" + paid.toFixed(2),
+    j.warranty
+      ? "Warranty certificate • covered through " +
+        j.warranty +
+        " • " +
+        articles["Warranty policy"]
+      : "",
+  ].join("\n");
+  return (
+    <article>
+      <b>
+        {j.status} • {j.id}
+      </b>
+      <h3>
+        {j.model} · {j.storage}
+      </h3>
+      <p>
+        {j.slot} PT · {j.method} · {j.issue}
+      </p>
+      {j.condition && <p>Condition · {j.condition}</p>}
+      {j.photo && <img alt="Inspection" src={j.photo} />}
+      <p>
+        {j.quote ? "Quote" : "Estimate"} ${j.quote ?? j.estimate} · Paid $
+        {paid.toFixed(2)}
+      </p>
+      {j.status === "Quoted" && (
+        <button onClick={() => act("approve", { quote: j.quote })}>
+          Approve ${j.quote} and authorize repair
+        </button>
+      )}
+      {shop.payments &&
+        !["Cancelled", "Rejected", "Completed"].includes(j.status) &&
+        paid < (j.approved ? j.quote : Math.min(j.estimate, 25)) && (
+          <button onClick={() => act("pay")}>
+            {j.approved ? "Pay balance" : "Pay deposit"} $
+            {((j.approved ? j.quote : Math.min(25, j.estimate)) - paid).toFixed(
+              2,
+            )}
+          </button>
+        )}
+      {j.checkout && (
+        <>
+          <button onClick={() => act("sync")}>Refresh payment</button>
+          <button className="soft" onClick={() => act("expire")}>
+            Close unpaid checkout
+          </button>
+        </>
+      )}
+      <a
+        download={j.id + ".txt"}
+        href={"data:text/plain;charset=utf-8," + encodeURIComponent(invoice)}
+      >
+        Download {j.quote ? "invoice" : "estimate"} & receipts
+        {j.warranty ? " + warranty through " + j.warranty : ""}
+      </a>
+      <details>
+        <summary>Repair and payment history</summary>
+        {j.history.map((h, i) => (
+          <p key={i}>
+            {new Date(h.at).toLocaleString()} · {h.event}
+          </p>
+        ))}
+        {j.payments.map((p) => (
+          <p key={p.id}>
+            {p.at} · ${p.cents / 100}
+          </p>
+        ))}
+      </details>
+      {["Requested", "Confirmed"].includes(j.status) && (
+        <details>
+          <summary>Reschedule or cancel</summary>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              act("move", { slot: new FormData(e.target).get("slot") });
+            }}
+          >
+            <Schedule slots={shop.slots} />
+            <button>Request new time</button>
+            <button
+              type="button"
+              className="soft"
+              onClick={() =>
+                confirm("Cancel appointment? Request any refund separately.") &&
+                act("cancel")
+              }
+            >
+              Cancel booking
+            </button>
+          </form>
+        </details>
+      )}
+      <details>
+        <summary>Support ({j.messages.length})</summary>
+        {j.messages.map((m, i) => (
+          <p key={i}>
+            {m.from} · {m.text}
+          </p>
+        ))}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            act("message", { text: e.target.text.value });
+          }}
+        >
+          <input name="text" placeholder="Ask the team" required />
+          <button>Send</button>
+        </form>
+      </details>
+      {j.status === "Completed" && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            act("review", { text: e.target.text.value });
+          }}
+        >
+          <input name="text" required placeholder="Share a public review" />
+          <button>Submit review</button>
+        </form>
+      )}
+    </article>
+  );
+}
+export function Portal({ store }) {
+  const { shop, run } = store;
+  const [query, set] = useState("");
+  const jobs =
+    shop.jobs?.filter((j) => j.id.includes(query.trim().toUpperCase())) || [];
+  return (
+    <section id="tracking" className="section-wrap fx portal">
+      <h2>My repairs</h2>
+      {jobs.some(
+        (j) => j.id === new URLSearchParams(location.search).get("booked"),
+      ) && (
+        <p className="estimate" role="status">
+          Request received. Your appointment is awaiting confirmation.
+          {new URLSearchParams(location.search).get("checkout") === "retry" &&
+            " Checkout could not open. Retry the deposit below without booking again."}
+        </p>
+      )}
+      {!shop.email ? (
+        <Login run={run} />
+      ) : (
+        <>
+          <p>{shop.email}</p>
+          <button className="soft" onClick={() => run("logout")}>
+            Sign out
+          </button>{" "}
+          <button onClick={() => run("state")}>Refresh</button>
+          {shop.staff ? (
+            <a href="/admin">Go to admin</a>
+          ) : (
+            <>
+              <input
+                aria-label="Repair ID"
+                placeholder="Filter by repair ID"
+                value={query}
+                onChange={(e) => set(e.target.value)}
+              />
+              {jobs.length ? (
+                jobs.map((j) => (
+                  <Repair key={j.id} j={j} shop={shop} run={run} />
+                ))
+              ) : (
+                <p>No matching appointments.</p>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
