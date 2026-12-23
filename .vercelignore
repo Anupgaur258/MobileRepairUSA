@@ -1,0 +1,6 @@
+.netlify
+.env*
+*.local
+*.zip
+node_modules
+dist
