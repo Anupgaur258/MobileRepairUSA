@@ -2,7 +2,6 @@
 import { pages } from "./src/pages.js";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   build: { assetsInlineLimit: 64000 },
@@ -26,7 +25,9 @@ export default defineConfig(({ mode }) => ({
       transformIndexHtml: {
         order: "pre",
         handler(html) {
-          return mode === "live" ? readFileSync("live.html", "utf8") : html;
+          return mode === "live"
+            ? readFileSync("live.html", "utf8")
+            : html;
         },
       },
       writeBundle({ dir }) {
@@ -50,9 +51,6 @@ export default defineConfig(({ mode }) => ({
           const routes = [
             ...Object.keys(pages),
             ...Object.keys(aliases),
-            "shop",
-            "product",
-            "cart",
             "book",
             "track",
             "portal",

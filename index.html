@@ -88,6 +88,9 @@ footer{background:#000;color:#fff;border:0;background-image:linear-gradient(#e85
 .hero{grid-template-columns:minmax(0,1fr)}
 .fan .ph.big{--u:min(1.05px,calc((100vw - 112px)/220));width:calc(var(--u)*100);height:calc(var(--u)*205);margin:0 calc(var(--u)*-14);border-radius:calc(var(--u)*20)}
 }
+.accent{color:#c73c08;color:light-dark(#c73c08,#ff955c)}
+.hero .accent,.cta .accent{color:#ffda38}
+main :is(h1,h2){text-wrap:balance}
 .dock,#directory{display:none}
 @media(max-width:1024px){
   :root{--dock:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:0;scroll-padding:82px 0 calc(var(--dock) + 12px)}
@@ -107,7 +110,6 @@ footer{background:#000;color:#fff;border:0;background-image:linear-gradient(#e85
   #directory h2{margin:0;font-size:23px}
   #directory .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #directory a{display:flex;align-items:center;gap:9px;min-height:51px;padding:10px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none;font-weight:600;font-size:13px}
-  #directory a:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t);flex:none}
   #directory a[aria-current]{box-shadow:inset 0 0 0 2px var(--t)}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .fan .ph.big{width:calc(var(--u)*100);height:calc(var(--u)*205);border-radius:calc(var(--u)*20)}
@@ -132,21 +134,129 @@ footer{background:#000;color:#fff;border:0;background-image:linear-gradient(#e85
   .fan{padding-block:8px}
 }
 @media(max-width:360px){.hero .btn{font-size:12px;padding-inline:10px}.tile,.card{padding:10px}.tile em{font-size:15px}.top .btn{padding-inline:15px}}
+.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}
+#directory a .ico{color:var(--t);width:21px;height:21px;stroke-width:2}
+#directory a{gap:8px}
+@media(max-width:360px){#directory{padding-inline:12px}#directory a{gap:6px}#directory a .ico{width:18px;height:18px}}
+.btn .ico,.chip .ico,.row .ico,footer a .ico,.tl .ico{margin-right:7px}
+.tile .ico{width:30px;height:30px}
+.tile em{display:flex;align-items:center;min-height:38px;gap:5px;margin-bottom:8px}
+.tile .rating .ico{width:clamp(13px,3vw,19px);height:auto;fill:#ffda38;stroke:#ffda38}
+.tile .rating{gap:2px}
+footer a .ico{width:15px;height:15px;color:#ffa16c}
+.tl .done .ico,.row .ico{color:var(--blue)}
+header .top{padding-block:14px;gap:12px}
+header .logo{display:flex;align-items:center}
+header .logo .ico{color:#e8500a;margin-right:7px;width:25px;height:25px}
+header #nav{width:auto;margin:0;padding:4px;align-items:center;border-radius:32px;background:var(--soft);overflow:visible}
+#nav a,#nav summary{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:10px 13px;white-space:nowrap}
+#nav .ico{width:17px;height:17px}
+#nav a:hover,#nav summary:hover{color:var(--blue)}
+#nav details{position:relative;padding:0;border:0}
+#nav summary::-webkit-details-marker{display:none}
+#nav details div{position:absolute;top:calc(100% + 12px);right:0;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:0 14px 40px #0002;max-height:65vh;overflow:auto}
+@media(min-width:1025px) and (max-width:1250px){#nav a,#nav summary{padding:9px 8px;font-size:12px}header .btn{padding:12px 15px}}
+@media(max-width:380px){header .logo{font-size:17px;letter-spacing:1px}header .btn{font-size:12px;padding:12px}#directory a{font-size:12px;padding:8px}}
 </style></head><body>
-<header><div class="w top"><a class="logo" href="#home">FIX<b>TRIX</b></a><a class="btn" href="#book">Book repair</a></div><nav id="nav"></nav></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+?-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<symbol id="fx-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="fx-services" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></symbol>
+<symbol id="fx-book" viewBox="0 0 24 24"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></symbol>
+<symbol id="fx-pickup" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></symbol>
+<symbol id="fx-track" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+<symbol id="fx-portal" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></symbol>
+<symbol id="fx-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></symbol>
+<symbol id="fx-faq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></symbol>
+<symbol id="fx-blog" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></symbol>
+<symbol id="fx-contact" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></symbol>
+<symbol id="fx-policies" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+<symbol id="fx-admin" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="fx-pricing" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol>
+<symbol id="fx-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol>
+<symbol id="fx-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"></path><path d="M20.054 15.987H3.946"></path></symbol>
+<symbol id="fx-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></symbol>
+<symbol id="fx-console" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"></path></symbol>
+<symbol id="fx-battery" viewBox="0 0 24 24"><path d="m11 7-3 5h4l-3 5"></path><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"></path><path d="M22 14v-4"></path><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"></path></symbol>
+<symbol id="fx-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
+<symbol id="fx-cable" viewBox="0 0 24 24"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"></path><path d="M17 21v-2"></path><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"></path><path d="M21 21v-2"></path><path d="M3 5V3"></path><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"></path><path d="M7 5V3"></path></symbol>
+<symbol id="fx-screen" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></symbol>
+<symbol id="fx-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"></path><path d="m16 9-5.5 5.5L8 12"></path></symbol>
+<symbol id="fx-report" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></symbol>
+<symbol id="fx-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></symbol>
+<symbol id="fx-next" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="fx-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+<symbol id="fx-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+<symbol id="fx-close" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+</svg>
+<header><div class="w top"><a class="logo" href="#home">FIX<b>TRIX</b></a><nav id="nav" aria-label="Main navigation"></nav><a class="btn" href="#book">Book repair</a></div></header>
 <main class="w" id="app"></main>
 <nav class="dock" aria-label="Mobile navigation">
 <a href="#home" style="--t:#ffb38b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</a>
-<a href="#about" style="--t:#ffb6d6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg>About</a>
+<a href="#services" style="--t:#ffb6d6"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fx-phone"/></svg>Services</a>
 <button id="menu" aria-haspopup="dialog" aria-controls="directory" aria-expanded="false" style="--t:#ffda38"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Menu</button>
-<a href="#contact" style="--t:#bcdcff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z M7 9h10 M7 13h6"/></svg>Contact</a>
-<a href="#cart" style="--t:#88edbb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Pay now</a>
+<a href="#book" style="--t:#bcdcff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7a6 6 0 0 1-7.8 7.8l-6.1 6.1a2.8 2.8 0 0 1-4-4l6.1-6.1A6 6 0 0 1 17 3l-4 4 4 4Z"/></svg>Repair</a>
+<a href="#track" style="--t:#88edbb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Track</a>
 </nav>
 <dialog id="directory" aria-labelledby="menu-title"><div class="top"><h2 id="menu-title">Menu</h2><button class="chip" id="closeMenu">Close ×</button></div><div class="links"></div></dialog>
-<footer><div class="w"><a class="logo" href="#home" style="color:#fff">FIX<b>TRIX</b></a><p>Electronics repair and phones in Tacoma, Washington.</p><div class="grid"><div><h3>Shop</h3><a href="#shop">Phones</a><a href="#cart">Cart</a><a href="#track">Track order</a></div><div><h3>Repair</h3><a href="#book">Book</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#pickup">Pickup</a></div><div><h3>Company</h3><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div><div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#portal">My account</a><a href="#admin">Admin preview</a></div></div><p>Design preview. Prices, reviews and account details are samples.</p></div></footer>
+<footer><div class="w"><a class="logo" href="#home" style="color:#fff">FIX<b>TRIX</b></a><p>Electronics repair in Tacoma, Washington.</p><div class="grid"><div><h3>Appointments</h3><a href="#book">Book repair</a><a href="#track">Track repair</a><a href="#portal">My account</a></div><div><h3>Repairs</h3><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#pickup">Pickup</a></div><div><h3>Company</h3><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div><div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#admin">Admin preview</a></div></div><p>Design preview. Prices, reviews and account details are samples.</p></div></footer>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
-const pages={home:'Home',services:'Services',pricing:'Pricing',book:'Book',pickup:'Pickup',track:'Track',portal:'My account',about:'About',faq:'FAQ',blog:'Blog',contact:'Contact'};
+const icon=name=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#fx-${name}"/></svg>`;
+const links={book:'Book repair',track:'Track repair',services:'Services',pricing:'Pricing',pickup:'Pickup',portal:'My account',about:'About',contact:'Contact',faq:'FAQ',blog:'Blog',policies:'Policies',admin:'Admin preview'};
+const pages={home:'Home',services:'Services',pricing:'Pricing',pickup:'Pickup',track:'Track'};
+const navLink=(key,label)=>`<a href="#${key}">${icon(key)}${label}</a>`;
+$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>navLink(k,v)).join('')+'<details><summary>More '+icon('more')+'</summary><div>'+Object.entries(links).filter(([k])=>!(k in pages)&&k!=='book').map(([k,v])=>navLink(k,v)).join('')+'</div></details>';
+document.addEventListener('click',e=>{if(!e.target.closest('#nav summary'))$('#nav details').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nav details').open=false});
+$('header .logo').insertAdjacentHTML('afterbegin',icon('services'));
+$('#closeMenu').innerHTML=icon('close')+'Close';
+for(const a of document.querySelectorAll('footer .grid a,header .btn'))a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
+const symbols={Screen:'screen',Battery:'battery','Charging port':'cable',Camera:'camera',iPhone:'phone',Android:'phone','iPad or tablet':'tablet',Laptop:'laptop','Other electronics':'console','Visit the shop':'home','Pickup and drop-off':'pickup'};
 const issues={Screen:129,Battery:79,'Charging port':89,Camera:99};
 const devices={iPhone:['iPhone 16','iPhone 15','iPhone 14'],Android:['Galaxy S25','Pixel 9','Other Android'],'iPad or tablet':['iPad Air','iPad Pro','Galaxy Tab'],Laptop:['MacBook','Windows laptop'],'Other electronics':['Console','Speaker','Other']};
 const steps=['Booked','Received','Diagnosing','Repairing','Quality check','Ready'];
@@ -156,10 +266,6 @@ let b={step:0};
 const rows=a=>a.map(([t,d])=>`<div class="row"><h3>${t}</h3><p>${d}</p></div>`).join('');
 const chips=(k,a)=>`<div class="chips">${a.map(x=>`<button class="chip ${b[k]===x?'on':''}" data-k="${k}" data-v="${x}">${x}</button>`).join('')}</div>`;
 const V={
-home:()=>`<div class="stage"><div><h1>Broken today. Back in your hand.</h1><p>Phone, tablet and laptop repair in Tacoma. Tap a problem to see where we work.</p><div class="chips">${Object.keys(issues).map((x,i)=>`<button class="chip ${i?'':'on'}" data-part="${i}">${x}</button>`).join('')}</div><a class="btn" href="#book">Get my estimate</a></div>
-<div class="phone" aria-hidden="true">${[['Screen',60,14,180,180],['Battery',254,30,144,85],['Charging port',352,55,94,35],['Camera',14,16,60,36]].map(([n,t,l,w,h],i)=>`<div class="part ${i?'':'on'}" style="top:${t}px;left:${l}px;width:${w}px;height:${h}px">${n}</div>`).join('')}</div></div>
-<div class="sec"><h2>How a repair goes</h2>${rows([['Book','Pick your device, problem and time.'],['Approve','You see the final quote before work starts.'],['Collect','Visit, or have it dropped off.']])}</div>
-<div class="sec box"><h2>Customer reviews</h2><p>Your real Google reviews will appear here.</p></div>`,
 services:()=>`<h1>What we repair</h1>${rows([['iPhone and Android','Screens, batteries, ports and cameras.'],['iPad and tablets','Glass, charging and battery faults.'],['Laptops','Screens, keyboards, storage and overheating.'],['Other electronics','Consoles, speakers and more. Ask us.']])}`,
 pricing:()=>`<h1>Repair pricing</h1><p>Sample starting prices. Your final quote follows diagnosis.</p>${Object.entries(issues).map(([k,v])=>`<div class="row"><h3>${k}</h3><b>from $${v}</b></div>`).join('')}`,
 book:()=>{const s=b.step,head=`<h1>Book a repair</h1><div class="bar"><i style="width:${(s+1)*20}%"></i></div><div class="box">`;
@@ -172,7 +278,6 @@ if(s==4)h=`<h2>Deposit</h2><p>${b.model}, ${b.issue.toLowerCase()} repair, ${b.d
 return head+h+`<div class="chips">${s?'<button class="chip" id="back">Back</button>':''}<button class="btn" id="next">${s==4?'Confirm booking':'Continue'}</button></div><p id="err" role="alert"></p></div>`},
 pickup:()=>`<h1>Pickup and drop-off</h1><p>We collect your device, repair it and bring it back around Tacoma.</p>${rows([['Request','Choose pickup while booking.'],['Handover','Condition is photographed with you.'],['Return','Delivered after quality checks.']])}<p><br><a class="btn" href="#book">Book a pickup</a></p>`,
 track:()=>`<h1>Track my repair</h1>${job?`<div class="box"><h2>${job.id}</h2><p>${job.model}, ${job.issue}. ${job.day} at ${job.time}</p><div class="tl">${steps.map((x,i)=>`<div class="${i<=job.s?'done':''}">${x}</div>`).join('')}</div><div class="chips"><button class="chip" id="re">Reschedule</button><button class="chip" id="cx">Cancel booking</button></div></div>`:'<p>No booking yet. Book a repair to see its progress here.</p>'}`,
-portal:()=>`<h1>My account</h1><div class="box"><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="btn" data-msg="Sign-in connects in the backend phase">Sign in</button></div><div class="sec">${rows([['Appointments and tracking','History and live status.'],['Payments and invoices','Download receipts.'],['Warranty and support','Certificates and help requests.']])}</div>`,
 about:()=>`<h1>Repair you can follow</h1><p>FIXTRIX is a Tacoma electronics repair business. Every device gets its own repair ID, a condition report and a quality check.</p>`,
 faq:()=>`<h1>Questions</h1>${[['How long does a repair take?','It depends on the fault and parts. We confirm a time after diagnosis.'],['Is my data safe?','Back up first if you can.'],['Can I cancel?','Yes, from the Track page.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`,
 blog:()=>`<h1>Blog</h1>${rows([['Water got in?','Power off, don’t charge it, and bring it in soon.'],['Battery draining fast?','Check battery health and heavy apps first.']])}`,
@@ -180,9 +285,24 @@ contact:()=>`<h1>Contact us</h1><div class="box"><p>Tacoma, Washington</p><input
 policies:()=>`<h1>Policies</h1>${['Privacy policy','Terms and conditions','Refund policy','Warranty policy'].map(t=>`<details><summary>${t}</summary><p>Your approved legal text goes here.</p></details>`).join('')}`,
 admin:()=>`<h1>Admin preview</h1><p>Sized for your iPhone.</p>${job?`<div class="row"><h3>${job.id}</h3><p>${job.model}: ${steps[job.s]}</p><button class="btn" id="adv">Advance status</button></div>`:'<p>Make a demo booking to manage it here.</p>'}`};
 function draw(anim){const r=V[location.hash.slice(1)]?location.hash.slice(1):'home';app.innerHTML=`<div ${anim?'class="view"':''}>${V[r]()}</div>`;
-$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}" class="${k==r?'on':''}">${v}</a>`).join('')}
+// Leave trailing emoji outside the accent and preserve the heading's accessible text.
+for(const heading of app.querySelectorAll('h1,h2')){
+  const text=heading.textContent;
+  const last=text.match(/\S*[\p{L}\p{N}]\S*(?=\s*[^\p{L}\p{N}]*$)/u);
+  if(!last)continue;
+  const accent=document.createElement('span');
+  accent.className='accent';
+  accent.textContent=last[0];
+  heading.replaceChildren(text.slice(0,last.index),accent,text.slice(last.index+last[0].length));
+}
+for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.hash==='#'+r);
+for(const a of app.querySelectorAll('a.btn'))a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
+for(const el of app.querySelectorAll('.row h3,.tl div,button')){
+  const name=symbols[el.textContent]||(el.matches('.tl div')?'check':el.matches('.row h3')?r:el.id==='next'?'next':el.id==='re'?'book':el.id==='cx'?'close':el.dataset.k==='time'?'time':null);
+  if(name)el.insertAdjacentHTML('afterbegin',icon(name));
+}
+}
 app.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-if(d.part){app.querySelectorAll('.part').forEach((p,i)=>p.classList.toggle('on',i==d.part));app.querySelectorAll('[data-part]').forEach(c=>c.classList.toggle('on',c==t));return}
 if(d.msg){t.textContent=d.msg;return}
 if(d.k){b[d.k]=d.v;if(d.k=='type')delete b.model}
 else if(t.id=='back')b.step--;
@@ -192,27 +312,8 @@ else if(t.id=='cx'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap agai
 else if(t.id=='re'){b={...job,step:2};location.hash='book';return}
 else if(t.id=='adv'){job.s=Math.min(job.s+1,5);save()}
 else return;draw()};
-onhashchange=()=>{draw(1);scrollTo(0,0)};draw(1);
-Object.keys(pages).forEach(k=>delete pages[k]);
-Object.assign(pages,{home:'Home',shop:'Shop',cart:'Cart',track:'Track',book:'Repair',services:'Services',pricing:'Pricing',pickup:'Pickup',portal:'My account',about:'About',faq:'FAQ',blog:'Blog',contact:'Contact'});
-const P=[],add=(brand,series,names,price,ram,rom)=>names.split(',').forEach((n,i)=>P.push({n,brand,series,price:price+i*100,ram,rom}));
-const A='iPhone',S='Samsung';
-add(A,'iPhone X–11','iPhone X,iPhone XS,iPhone 11,iPhone 11 Pro',149,['Standard'],[64,256]);
-add(A,'iPhone 12–13','iPhone 12,iPhone 12 Pro,iPhone 13,iPhone 13 Pro',249,['Standard'],[128,256,512]);
-add(A,'iPhone 14–15','iPhone 14,iPhone 14 Pro,iPhone 15,iPhone 15 Pro',399,['Standard'],[128,256,512]);
-add(A,'iPhone 16','iPhone 16e,iPhone 16,iPhone 16 Plus,iPhone 16 Pro,iPhone 16 Pro Max',499,['8 GB'],[128,256,512]);
-add(A,'iPhone 17','iPhone 17e,iPhone 17,iPhone Air,iPhone 17 Pro,iPhone 17 Pro Max',599,['Standard'],[256,512]);
-add(A,'iPhone 18 & Duo','iPhone 18 Pro,iPhone 18 Pro Max,iPhone Duo',1099,['12 GB'],[256,512,1024,2048]);
-add(S,'Galaxy S','Galaxy S21,Galaxy S22,Galaxy S23,Galaxy S24,Galaxy S25,Galaxy S25 Ultra,Galaxy S26,Galaxy S26+,Galaxy S26 Ultra',249,['8 GB','12 GB'],[128,256,512]);
-add(S,'Galaxy Note','Galaxy Note 10,Galaxy Note 20,Galaxy Note 20 Ultra',219,['8 GB','12 GB'],[128,256]);
-add(S,'Galaxy Z','Galaxy Z Flip6,Galaxy Z Flip7,Galaxy Z Flip8,Galaxy Z Fold6,Galaxy Z Fold7,Galaxy Z Fold8',599,['12 GB','16 GB'],[256,512,1024]);
-add(S,'Galaxy A','Galaxy A16,Galaxy A26,Galaxy A36,Galaxy A56',159,['6 GB','8 GB'],[128,256]);
-add(S,'Galaxy M & F','Galaxy M36,Galaxy F56',169,['6 GB','8 GB'],[128,256]);
+onhashchange=()=>{draw(1);scrollTo(0,0)};
 const C={Orange:'#ff6a00',Black:'#222',Red:'#e5173f',Green:'#0faa62',Purple:'#7b3ff2'},cn=Object.keys(C);
-let cart=[],order=null,sel={i:0},F={brand:'All',series:'All',q:''};
-try{const d=JSON.parse(localStorage.fxs);cart=d.cart;order=d.order}catch(e){}
-const keep=()=>{try{localStorage.fxs=JSON.stringify({cart,order})}catch(e){}};
-const gb=g=>g<1024?g+' GB':g/1024+' TB',money=n=>'$'+n.toLocaleString('en-US');
 const pic=(c,n,big)=>{const q=(k,x,y,w,h,r=0)=>`<i class="${k}" style="--x:${x};--y:${y};--w:${w};--h:${h||w};--r:${r}"></i>`,L=(x,y,w=19)=>q('l',x,y,w),F=(x,y)=>q('f',x,y,7),M=(x,y,w,h,r)=>q('m',x,y,w,h,r);
 let k;
 if(/1[78] Pro/.test(n))k=M(1,2,92,54,16)+L(6,6,21)+L(6,31,21)+L(30,18,21)+F(76,10)+F(77,42);
@@ -225,48 +326,24 @@ else if(/iPhone/.test(n)){const d=/1[345]/.test(n);k=M(6,6,54,54,15)+L(10,10,22)
 else if(/Flip/.test(n))k=L(52,10,22)+L(24,10,22)+F(12,17);
 else{k=L(9,8)+L(9,31)+L(9,54)+(/Ultra/.test(n)?L(34,20,17)+L(34,43,14):'')+F(36,8)}
 return `<div class="ph ${big?'big':''}" style="--c:${C[c]}">${k}</div>`};
-const opt=(k,a,f=x=>x)=>`<div class="chips">${a.map(x=>`<button class="chip ${sel[k]==x?'on':''}" data-o="${k}" data-v="${x}">${f(x)}</button>`).join('')}</div>`;
-const cost=()=>P[sel.i].price+P[sel.i].rom.indexOf(+sel.rom)*80+P[sel.i].ram.indexOf(sel.ram)*50;
-const card=i=>`<button class="card" data-p="${i}" data-n="${P[i].n.toLowerCase()}">${pic(cn[i%5],P[i].n)}<b>${P[i].n}</b><span>from ${money(P[i].price)}</span></button>`;
-V.home=()=>`<div class="hero"><div><h1>New phone or a quick fix?</h1><p>Shop iPhone and Galaxy, or book a repair in Tacoma.</p><a class="btn" href="#shop">Shop phones</a> <a class="btn alt" href="#book">Book repair</a></div><div class="fan">${pic('Green','iPhone 16 Pro',1)}${pic('Orange','iPhone 18 Pro',1)}${pic('Red','iPhone 17',1)}</div></div><div class="sec"><h2>Latest phones</h2><div class="grid">${['iPhone 18 Pro','iPhone Duo','Galaxy S26 Ultra','Galaxy Z Fold8'].map(n=>card(P.findIndex(p=>p.n==n))).join('')}</div></div>`;
-V.shop=()=>{const list=P.map((p,i)=>i).filter(i=>(F.brand=='All'||P[i].brand==F.brand)&&(F.series=='All'||P[i].series==F.series));
-const ch=(k,a)=>`<div class="chips">${['All',...a].map(x=>`<button class="chip ${F[k]==x?'on':''}" data-f="${k}" data-v="${x}">${x}</button>`).join('')}</div>`;
-return `<h1>Shop phones</h1><input id="q" placeholder="Search a model" aria-label="Search a model">${ch('brand',[A,S])}${ch('series',[...new Set(P.filter(p=>F.brand=='All'||p.brand==F.brand).map(p=>p.series))])}<div class="grid">${list.map(card).join('')}</div>`};
-V.product=()=>{const p=P[sel.i];if(!sel.rom){sel.rom=p.rom[0];sel.ram=p.ram[0];sel.col=cn[sel.i%5]}
-return `<a href="#shop">Back to shop</a><div class="two"><div class="box">${pic(sel.col,p.n,1)}</div><div><h2>${p.n}</h2><div class="price">${money(cost())}</div><h3>Colour</h3>${opt('col',cn)}<h3>Storage</h3>${opt('rom',p.rom,gb)}<h3>RAM</h3>${opt('ram',p.ram)}<button class="btn" id="addc">Add to cart</button><p>Sample price, options and colours.</p></div></div>`};
-V.cart=()=>cart.length?`<h1>Your cart</h1>${cart.map((c,i)=>`<div class="row item">${pic(c.col,c.n)}<div><h3>${c.n}</h3><p>${c.spec}</p><b>${money(c.price)}</b></div><button class="chip" data-rm="${i}">Remove</button></div>`).join('')}<div class="box sec"><div class="price">${money(cart.reduce((a,c)=>a+c.price,0))}</div><input placeholder="Full name"><input placeholder="Delivery address"><button class="btn" id="buy">Place demo order</button></div>`:`<h1>Your cart is empty</h1><a class="btn" href="#shop">Shop phones</a>`;
-const rep=V.track,st=['Ordered','Packed','Shipped','Out for delivery','Delivered'];
-V.track=()=>(order?`<div class="box"><h2>Order ${order.id}</h2><p>${order.count} item(s), ${money(order.total)}</p><div class="road"><i style="width:${order.s*25}%"></i><span style="left:${order.s*25}%">🚚</span></div><div class="tl">${st.map((x,i)=>`<div class="${i<=order.s?'done':''}">${x}</div>`).join('')}</div><button class="btn" id="move">Preview next step</button></div>`:'<div class="box"><p>No phone order yet.</p></div>')+`<div class="sec">${rep()}</div>`;
-const old=app.onclick;
-app.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-if(d.p){sel={i:+d.p};location.hash='product';return}
-if(d.o)sel[d.o]=d.v;else if(d.f){F[d.f]=d.v;if(d.f=='brand')F.series='All'}
-else if(d.rm){cart.splice(+d.rm,1);keep()}
-else if(t.id=='addc'){cart.push({n:P[sel.i].n,col:sel.col,price:cost(),spec:`${sel.col}, ${gb(+sel.rom)}, RAM: ${sel.ram}`});keep();location.hash='cart';return}
-else if(t.id=='buy'){order={id:'FXO-'+Date.now().toString().slice(-6),count:cart.length,total:cart.reduce((a,c)=>a+c.price,0),s:0};cart=[];keep();location.hash='track';return}
-else if(t.id=='move'){order.s=(order.s+1)%5;keep();const w=order.s*25+'%';app.querySelector('.road i').style.width=w;app.querySelector('.road span').style.left=w;app.querySelectorAll('.tl')[0].querySelectorAll('div').forEach((x,i)=>x.classList.toggle('done',i<=order.s));return}
-else return old(e);draw()};
-app.oninput=e=>{if(e.target.id=='q')app.querySelectorAll('.card').forEach(c=>c.hidden=!c.dataset.n.includes(e.target.value.toLowerCase()))};
-V.product||0;draw(1);
 let logged=true;
-const grid=(t,a,cls)=>`<div class="sec"><h2>${t}</h2><div class="grid">${a.map(([i,h,p],k)=>`<div class="tile ${cls||''}" style="--t:${['#c94700','#c8102e','#08794a','#6b2fd6','#111','#a3005c'][k%6]}"><em>${i}</em><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div>`;
-const home0=V.home;
-V.home=()=>home0()+grid('Repair services',[['📱','iPhone & Android','Screen, battery, port, camera'],['💻','Laptops','Keyboard, screen, storage'],['📲','iPad & tablets','Glass and charging'],['🎮','Other devices','Consoles and speakers']])
+const grid=(t,a)=>`<div class="sec"><h2>${t}</h2><div class="grid">${a.map(([i,h,p],k)=>`<div class="tile" style="--t:${['#c94700','#c8102e','#08794a','#6b2fd6','#111','#a3005c'][k%6]}"><em class="${i.startsWith('★')?'rating':''}">${i.startsWith('★')?icon('star').repeat(i.length):/^\d$/.test(i)?i:icon(i)}</em><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div>`;
+V.home=()=>`<div class="hero"><div><h1>Broken device? Let’s fix it.</h1><p>Phone, tablet and laptop repairs in Tacoma. Get an estimate, book a time and track your repair.</p><a class="btn" href="#book">Book repair</a> <a class="btn alt" href="#pricing">Pricing</a></div><div class="fan" aria-hidden="true">${pic('Green','iPhone 16 Pro',1)}${pic('Orange','iPhone 18 Pro',1)}${pic('Red','iPhone 17',1)}</div></div>`
++grid('Repair services',[['phone','iPhone & Android','Screen, battery, port, camera'],['laptop','Laptops','Keyboard, screen, storage'],['tablet','iPad & tablets','Glass and charging'],['console','Other devices','Consoles and speakers']])
 +grid('How your repair works',[['1','Book online','Pick device, issue and time'],['2','Drop off or pickup','We note the condition'],['3','Approve quote','No work before your OK'],['4','Repair','Status updates as we go'],['5','Quality check','Every function tested'],['6','Collect','With your warranty record']])
-+grid('Why FIXTRIX',[['🆔','Repair ID','Each device is tracked'],['✅','Clear approval','You see the price first'],['🚚','Pickup option','Around Tacoma']])
++grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],['pickup','Pickup option','Around Tacoma']])
 +grid('Testimonials (sample)',[['★★★★★','“Quick screen fix.”','Sample customer'],['★★★★★','“Easy to track online.”','Sample customer'],['★★★★☆','“Clear price up front.”','Sample customer']])
 +`<div class="sec"><h2>Common questions</h2><details><summary>Do you offer pickup?</summary><p>Yes, choose it while booking.</p></details><details><summary>Can I track my repair?</summary><p>Yes, on the Track page.</p></details></div><div class="cta sec"><h2>Device giving trouble?</h2><a class="btn alt" href="#book">Book a repair</a></div>`;
-V.portal=()=>logged?`<div class="cta"><h2>Hi, Alex 👋</h2><p>Demo account, signed in</p></div>`+grid('Overview',[['🛒',cart.length+' in cart','<a href="#cart">View cart</a>'],['📦',order?order.id:'No order yet','<a href="#track">Track</a>'],['🔧',job?job.id:'No repair yet','<a href="#book">Book repair</a>']])+`<div class="sec">${rows([['Invoices and payments','Appear after real payments are connected.'],['Warranty','Certificates appear after a repair.'],['Profile','Alex, alex@example.com']])}<br><button class="btn" id="out">Sign out</button></div>`:`<h1>Sign in</h1><div class="box"><input type="email" value="alex@example.com" aria-label="Email"><button class="btn" id="in">Sign in to demo</button></div>`;
+V.portal=()=>logged?`<div class="cta"><h2>Hi, Alex</h2><p>Demo account, signed in</p></div>`+grid('Overview',[['track',job?job.id:'No repair yet','<a href="#track">Track repair</a>'],['book','Appointments','<a href="#book">Book repair</a>'],['contact','Support','<a href="#contact">Contact us</a>']])+`<div class="sec">${rows([['Warranty','Certificates appear after a repair.'],['Profile','Alex, alex@example.com']])}<br><button class="btn" id="out">Sign out</button></div>`:`<h1>Sign in</h1><div class="box"><input type="email" value="alex@example.com" aria-label="Email"><button class="btn" id="in">Sign in to demo</button></div>`;
 const old2=app.onclick;
 app.onclick=e=>{const t=e.target.closest('button');if(t&&(t.id=='in'||t.id=='out')){logged=t.id=='in';draw();return}old2(e)};
 draw(1);
 const directory=$('#directory'),menu=$('#menu');
-const links={shop:'Shop phones',book:'Book repair',track:'Track',portal:'My account',services:'Services',pricing:'Pricing',pickup:'Pickup',faq:'FAQ',blog:'Blog',policies:'Policies',cart:'Cart',admin:'Admin preview'};
-$('.links').innerHTML=Object.entries(links).map(([id,label],i)=>`<a href="#${id}" style="--t:${['#e8500a','#e5173f','#0faa62','#7b3ff2','#dd428c'][i%5]}">${label}</a>`).join('');
+$('.links').innerHTML=Object.entries(links).map(([id,label],i)=>`<a href="#${id}" style="--t:${['#e8500a','#e5173f','#0faa62','#7b3ff2','#dd428c'][i%5]}">${icon(id)}${label}</a>`).join('');
 function activeTab(){
- const page=location.hash.slice(1)||'home';
+ const page=Object.hasOwn(V,location.hash.slice(1))?location.hash.slice(1):'home';
  for(const el of document.querySelectorAll('.dock a,.links a,.dock button')){
- const active=el===menu?!['home','about','contact','cart'].includes(page):el.hash==='#'+page;
+ const active=el===menu?!['home','services','book','track'].includes(page):el.hash==='#'+page;
  if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  }
 }
