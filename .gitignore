@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.netlify/
+FIXTRIX-Netlify.zip
+
+.env
+.env.*
+!.env.example

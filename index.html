@@ -1,33 +1,265 @@
-﻿<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111317" />
-    <meta
-      name="description"
-      content="Thoughtful iPhone, Android, tablet and laptop repairs in Tacoma, Washington. Get a clear estimate and request your appointment with FIXTRIX."
-    />
-    <title>FIXTRIX | Device Repair in Tacoma, WA</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "FIXTRIX",
-        "description": "Electronics repair, pickup and drop-off",
-        "areaServed": "Tacoma, Washington",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Tacoma",
-          "addressRegion": "WA",
-          "addressCountry": "US"
-        }
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FIXTRIX | Electronics repair in Tacoma</title>
+<meta name="claude:search" content="Animated website design for FIXTRIX, an electronics repair shop in Tacoma. Visitors explore repairs, see sample prices, try a demo booking and track a repair. Black, white and electric blue.">
+<link rel=stylesheet href=/src/sora.css>
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#5d636d;--soft:#f2f4f8;--line:#dde1e9;--blue:#1461ff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#fff;--mut:#9aa1ad;--soft:#10131a;--line:#252a35;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--fg:#fff;--mut:#9aa1ad;--soft:#10131a;--line:#252a35;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Sora,system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--bg);z-index:10}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+.logo{font-weight:700;font-size:21px;letter-spacing:2px;color:var(--fg);text-decoration:none}.logo b{color:var(--blue)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;max-width:1040px;margin:auto}
+nav a{white-space:nowrap;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:13px;transition:.25s}
+nav a.on{background:var(--fg);color:var(--bg)}
+.btn{border:0;background:var(--blue);color:#fff;font:600 14px Sora,sans-serif;padding:13px 24px;border-radius:30px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #1461ff66}
+main{min-height:70vh;padding:40px 0 70px}
+.view{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.08;letter-spacing:-2px;margin-bottom:18px}
+h2{font-size:28px;letter-spacing:-.5px;margin:0 0 16px}h3{font-size:17px}
+p{color:var(--mut);max-width:60ch}
+.stage{background:#000;color:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px;align-items:center}
+.stage p{color:#a9b0bd;margin-bottom:22px}
+.phone{width:210px;height:420px;margin:auto;border:3px solid #4b5262;border-radius:40px;position:relative;background:#080b12;animation:float 6s ease-in-out infinite;overflow:hidden}
+@keyframes float{50%{transform:translateY(-12px)}}
+.phone:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--blue);box-shadow:0 0 22px 8px #1461ff99;animation:scan 3.5s ease-in-out infinite alternate}
+@keyframes scan{from{top:5%}to{top:95%}}
+.part{position:absolute;border:1px dashed #596177;border-radius:12px;color:#8992a5;font-size:11px;display:grid;place-items:center;transition:.35s}
+.part.on{border:2px solid var(--blue);background:#1461ff33;color:#fff;transform:scale(1.06);box-shadow:0 0 25px #1461ff88}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:none;color:inherit;font:13px Sora,sans-serif;padding:10px 16px;border-radius:30px;cursor:pointer;transition:.2s}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.stage .chip{border-color:#333a49}
+.sec{margin-top:64px}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0;flex-wrap:wrap}
+.box{background:var(--soft);border-radius:22px;padding:24px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px Sora,sans-serif}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}
+.bar{height:5px;background:var(--line);border-radius:5px;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--blue);border-radius:5px;transition:width .5s}
+.tl div{border-left:3px solid var(--line);padding:10px 18px;color:var(--mut)}.tl .done{border-color:var(--blue);color:var(--fg)}
+.price{font-size:42px;font-weight:700;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px}footer a{color:var(--mut);margin-right:14px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){.stage{grid-template-columns:1fr;padding:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--blue:#e8500a}
+.btn{background:linear-gradient(100deg,#e8500a,#e5173f);box-shadow:none}.btn:hover{box-shadow:0 10px 28px #e5173f66}.alt{background:#087f49}
+.logo b{color:#e5173f}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#000,#b3123a,#d84a00,#000);background-size:300%;animation:flow 10s ease infinite alternate}.hero p{color:#fff;margin-bottom:20px}
+@keyframes flow{to{background-position:100%}}
+.fan{display:flex;justify-content:center;align-items:center}.fan .ph{margin:0 -14px;width:105px;height:215px;animation:float 5s ease-in-out infinite}.fan .ph:nth-child(2){animation-delay:-2s;z-index:1}
+.ph{width:72px;height:140px;margin:8px auto;border-radius:18px;border:3px solid #999;background:linear-gradient(145deg,var(--c),#000 140%);position:relative;transition:.4s;flex:none}
+.ph i{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:9px;background:radial-gradient(circle,#000 35%,#777 40%,#000 55%)}.ph.big{width:170px;height:340px;border-radius:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.card{border:0;border-radius:22px;background:var(--soft);color:var(--fg);padding:16px;font:14px Sora,sans-serif;cursor:pointer;transition:.3s}.card[hidden]{display:none}.card b,.card span{display:block}.card span{color:var(--blue)}
+.card:hover{transform:translateY(-6px);outline:2px solid #e8500a}.card:hover .ph{transform:rotate(-7deg) scale(1.06)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}.item{align-items:center}.item .ph{margin:0}
+.road{height:8px;background:var(--line);border-radius:8px;position:relative;margin:38px 18px 24px}.road i{display:block;height:100%;background:#0faa62;border-radius:8px;transition:1s}.road span{position:absolute;top:-28px;font-size:28px;transition:1s;transform:translateX(-50%) scaleX(-1)}
+@media(max-width:720px){.hero,.two{grid-template-columns:1fr}}
+.ph{--u:.72px}.ph.big{--u:1.7px}.fan .ph{--u:1.05px}
+.ph .m,.ph .l,.ph .f{position:absolute;display:block;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h))}
+.ph .m{background:#ffffff2e;border-radius:calc(var(--u)*var(--r));box-shadow:0 1px 4px #0009,inset 0 0 0 1px #fff5}
+.ph .l{border-radius:50%;background:radial-gradient(circle at 36% 34%,#9fd0ff 0 6%,#10244a 12% 30%,#000 34% 56%,#555 60% 66%,#111 70%);box-shadow:0 0 0 1px #ccc,0 2px 3px #0008}
+.ph .f{border-radius:50%;background:#ffedb0;box-shadow:0 0 0 1px #888}
+.tile{border-radius:22px;padding:20px;color:#fff;background:linear-gradient(140deg,var(--t),#000 160%);transition:.3s}.tile:hover{transform:translateY(-6px) rotate(-1deg)}.tile p,.tile a{color:#fff}.tile em{font-style:normal;font-size:28px;font-weight:700}
+.cta{border-radius:26px;padding:34px;color:#fff;background:linear-gradient(100deg,#08794a,#000 50%,#c8102e)}.cta p{color:#fff}
+footer{background:#000;color:#fff;border:0;background-image:linear-gradient(#e8500a,#e5173f,#0faa62);background-size:100% 6px;background-repeat:no-repeat}footer a{display:block;color:#ddd;text-decoration:none;padding:3px 0}footer p{color:#bbb}
+/* Keep the original phone artwork within the hero on narrow screens. */
+@media(max-width:495px){
+.hero{grid-template-columns:minmax(0,1fr)}
+.fan .ph.big{--u:min(1.05px,calc((100vw - 112px)/220));width:calc(var(--u)*100);height:calc(var(--u)*205);margin:0 calc(var(--u)*-14);border-radius:calc(var(--u)*20)}
+}
+.dock,#directory{display:none}
+@media(max-width:1024px){
+  :root{--dock:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:0;scroll-padding:82px 0 calc(var(--dock) + 12px)}
+  body{padding-bottom:var(--dock);overflow-wrap:anywhere}
+  .top{padding-bottom:12px}
+  #nav{display:none}
+  .dock{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:15;max-width:none;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);gap:0;background:linear-gradient(105deg,#350813,#791020 47%,#09291e);box-shadow:0 -4px 18px #0002}
+  .dock :is(a,button){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:4px 0;border:0;background:none;color:#f8ebef;font:600 clamp(10px,2.8vw,13px)/1.2 Sora,sans-serif;cursor:pointer;border-radius:0}
+  .dock svg{width:22px;height:22px;stroke:var(--t);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dock [aria-current],.dock [aria-expanded=true]{color:#ffda38}
+  .dock [aria-current] svg,.dock [aria-expanded=true] svg{stroke:currentColor}
+  .dock :focus-visible{outline:2px solid #ffda38;outline-offset:-4px}
+  #directory[open]{display:block;position:fixed;margin:auto auto 0;width:min(100%,540px);max-width:100%;max-height:85dvh;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--fg);animation:in .2s ease both;overscroll-behavior:contain}
+  #directory::backdrop{background:#12040c99}
+  body:has(#directory[open]){overflow:hidden}
+  #directory .top{padding:0 0 14px}
+  #directory h2{margin:0;font-size:23px}
+  #directory .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #directory a{display:flex;align-items:center;gap:9px;min-height:51px;padding:10px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none;font-weight:600;font-size:13px}
+  #directory a:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t);flex:none}
+  #directory a[aria-current]{box-shadow:inset 0 0 0 2px var(--t)}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fan .ph.big{width:calc(var(--u)*100);height:calc(var(--u)*205);border-radius:calc(var(--u)*20)}
+  main{padding:20px 0 42px}
+  .hero .btn{margin-top:6px}
+  .chip,footer a{min-height:44px}
+  footer a{display:flex;align-items:center}
+  footer .logo{display:block}
+  .two>*{min-width:0}
+}
+@media(max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:24px;gap:30px}
+  .hero .btn{padding:13px 16px;font-size:13px}
+  .sec{margin-top:38px}
+  .w{padding-inline:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tile,.card{padding:14px}
+  .tile em{font-size:clamp(17px,4.9vw,26px)}
+  .tile p{font-size:14px}
+  .box{padding:18px}
+  .fan{padding-block:8px}
+}
+@media(max-width:360px){.hero .btn{font-size:12px;padding-inline:10px}.tile,.card{padding:10px}.tile em{font-size:15px}.top .btn{padding-inline:15px}}
+</style></head><body>
+<header><div class="w top"><a class="logo" href="#home">FIX<b>TRIX</b></a><a class="btn" href="#book">Book repair</a></div><nav id="nav"></nav></header>
+<main class="w" id="app"></main>
+<nav class="dock" aria-label="Mobile navigation">
+<a href="#home" style="--t:#ffb38b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</a>
+<a href="#about" style="--t:#ffb6d6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg>About</a>
+<button id="menu" aria-haspopup="dialog" aria-controls="directory" aria-expanded="false" style="--t:#ffda38"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Menu</button>
+<a href="#contact" style="--t:#bcdcff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z M7 9h10 M7 13h6"/></svg>Contact</a>
+<a href="#cart" style="--t:#88edbb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Pay now</a>
+</nav>
+<dialog id="directory" aria-labelledby="menu-title"><div class="top"><h2 id="menu-title">Menu</h2><button class="chip" id="closeMenu">Close ×</button></div><div class="links"></div></dialog>
+<footer><div class="w"><a class="logo" href="#home" style="color:#fff">FIX<b>TRIX</b></a><p>Electronics repair and phones in Tacoma, Washington.</p><div class="grid"><div><h3>Shop</h3><a href="#shop">Phones</a><a href="#cart">Cart</a><a href="#track">Track order</a></div><div><h3>Repair</h3><a href="#book">Book</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#pickup">Pickup</a></div><div><h3>Company</h3><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div><div><h3>Help</h3><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#portal">My account</a><a href="#admin">Admin preview</a></div></div><p>Design preview. Prices, reviews and account details are samples.</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const pages={home:'Home',services:'Services',pricing:'Pricing',book:'Book',pickup:'Pickup',track:'Track',portal:'My account',about:'About',faq:'FAQ',blog:'Blog',contact:'Contact'};
+const issues={Screen:129,Battery:79,'Charging port':89,Camera:99};
+const devices={iPhone:['iPhone 16','iPhone 15','iPhone 14'],Android:['Galaxy S25','Pixel 9','Other Android'],'iPad or tablet':['iPad Air','iPad Pro','Galaxy Tab'],Laptop:['MacBook','Windows laptop'],'Other electronics':['Console','Speaker','Other']};
+const steps=['Booked','Received','Diagnosing','Repairing','Quality check','Ready'];
+let job=null;try{job=JSON.parse(localStorage.fx)}catch(e){}
+const save=()=>{try{localStorage.fx=JSON.stringify(job)}catch(e){}};
+let b={step:0};
+const rows=a=>a.map(([t,d])=>`<div class="row"><h3>${t}</h3><p>${d}</p></div>`).join('');
+const chips=(k,a)=>`<div class="chips">${a.map(x=>`<button class="chip ${b[k]===x?'on':''}" data-k="${k}" data-v="${x}">${x}</button>`).join('')}</div>`;
+const V={
+home:()=>`<div class="stage"><div><h1>Broken today. Back in your hand.</h1><p>Phone, tablet and laptop repair in Tacoma. Tap a problem to see where we work.</p><div class="chips">${Object.keys(issues).map((x,i)=>`<button class="chip ${i?'':'on'}" data-part="${i}">${x}</button>`).join('')}</div><a class="btn" href="#book">Get my estimate</a></div>
+<div class="phone" aria-hidden="true">${[['Screen',60,14,180,180],['Battery',254,30,144,85],['Charging port',352,55,94,35],['Camera',14,16,60,36]].map(([n,t,l,w,h],i)=>`<div class="part ${i?'':'on'}" style="top:${t}px;left:${l}px;width:${w}px;height:${h}px">${n}</div>`).join('')}</div></div>
+<div class="sec"><h2>How a repair goes</h2>${rows([['Book','Pick your device, problem and time.'],['Approve','You see the final quote before work starts.'],['Collect','Visit, or have it dropped off.']])}</div>
+<div class="sec box"><h2>Customer reviews</h2><p>Your real Google reviews will appear here.</p></div>`,
+services:()=>`<h1>What we repair</h1>${rows([['iPhone and Android','Screens, batteries, ports and cameras.'],['iPad and tablets','Glass, charging and battery faults.'],['Laptops','Screens, keyboards, storage and overheating.'],['Other electronics','Consoles, speakers and more. Ask us.']])}`,
+pricing:()=>`<h1>Repair pricing</h1><p>Sample starting prices. Your final quote follows diagnosis.</p>${Object.entries(issues).map(([k,v])=>`<div class="row"><h3>${k}</h3><b>from $${v}</b></div>`).join('')}`,
+book:()=>{const s=b.step,head=`<h1>Book a repair</h1><div class="bar"><i style="width:${(s+1)*20}%"></i></div><div class="box">`;
+let h='';
+if(s==0)h=`<h2>Your device</h2>${chips('type',Object.keys(devices))}${b.type?chips('model',devices[b.type]):''}`;
+if(s==1)h=`<h2>What’s wrong?</h2>${chips('issue',Object.keys(issues))}${b.issue?`<div class="price">$${issues[b.issue]}</div><p>Sample estimate</p>`:''}`;
+if(s==2)h=`<h2>Day and time</h2>${chips('day',[...Array(7)].map((_,i)=>new Date(Date.now()+(i+1)*864e5).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})))}${chips('time',['10:00 AM','11:30 AM','1:00 PM','3:30 PM','5:00 PM'])}`;
+if(s==3)h=`<h2>Handover</h2>${chips('way',['Visit the shop','Pickup and drop-off'])}<input id="nm" placeholder="Your name" value=""><input placeholder="Mobile number" type="tel">`;
+if(s==4)h=`<h2>Deposit</h2><p>${b.model}, ${b.issue.toLowerCase()} repair, ${b.day} at ${b.time}.</p><div class="price">$20</div><p>Demo only. Stripe, Apple Pay and Google Pay connect in the backend phase.</p>`;
+return head+h+`<div class="chips">${s?'<button class="chip" id="back">Back</button>':''}<button class="btn" id="next">${s==4?'Confirm booking':'Continue'}</button></div><p id="err" role="alert"></p></div>`},
+pickup:()=>`<h1>Pickup and drop-off</h1><p>We collect your device, repair it and bring it back around Tacoma.</p>${rows([['Request','Choose pickup while booking.'],['Handover','Condition is photographed with you.'],['Return','Delivered after quality checks.']])}<p><br><a class="btn" href="#book">Book a pickup</a></p>`,
+track:()=>`<h1>Track my repair</h1>${job?`<div class="box"><h2>${job.id}</h2><p>${job.model}, ${job.issue}. ${job.day} at ${job.time}</p><div class="tl">${steps.map((x,i)=>`<div class="${i<=job.s?'done':''}">${x}</div>`).join('')}</div><div class="chips"><button class="chip" id="re">Reschedule</button><button class="chip" id="cx">Cancel booking</button></div></div>`:'<p>No booking yet. Book a repair to see its progress here.</p>'}`,
+portal:()=>`<h1>My account</h1><div class="box"><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="btn" data-msg="Sign-in connects in the backend phase">Sign in</button></div><div class="sec">${rows([['Appointments and tracking','History and live status.'],['Payments and invoices','Download receipts.'],['Warranty and support','Certificates and help requests.']])}</div>`,
+about:()=>`<h1>Repair you can follow</h1><p>FIXTRIX is a Tacoma electronics repair business. Every device gets its own repair ID, a condition report and a quality check.</p>`,
+faq:()=>`<h1>Questions</h1>${[['How long does a repair take?','It depends on the fault and parts. We confirm a time after diagnosis.'],['Is my data safe?','Back up first if you can.'],['Can I cancel?','Yes, from the Track page.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`,
+blog:()=>`<h1>Blog</h1>${rows([['Water got in?','Power off, don’t charge it, and bring it in soon.'],['Battery draining fast?','Check battery health and heavy apps first.']])}`,
+contact:()=>`<h1>Contact us</h1><div class="box"><p>Tacoma, Washington</p><input placeholder="Name"><input placeholder="Email or phone"><textarea rows="4" placeholder="How can we help?"></textarea><button class="btn" data-msg="Messaging connects in the backend phase">Send message</button></div>`,
+policies:()=>`<h1>Policies</h1>${['Privacy policy','Terms and conditions','Refund policy','Warranty policy'].map(t=>`<details><summary>${t}</summary><p>Your approved legal text goes here.</p></details>`).join('')}`,
+admin:()=>`<h1>Admin preview</h1><p>Sized for your iPhone.</p>${job?`<div class="row"><h3>${job.id}</h3><p>${job.model}: ${steps[job.s]}</p><button class="btn" id="adv">Advance status</button></div>`:'<p>Make a demo booking to manage it here.</p>'}`};
+function draw(anim){const r=V[location.hash.slice(1)]?location.hash.slice(1):'home';app.innerHTML=`<div ${anim?'class="view"':''}>${V[r]()}</div>`;
+$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}" class="${k==r?'on':''}">${v}</a>`).join('')}
+app.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.part){app.querySelectorAll('.part').forEach((p,i)=>p.classList.toggle('on',i==d.part));app.querySelectorAll('[data-part]').forEach(c=>c.classList.toggle('on',c==t));return}
+if(d.msg){t.textContent=d.msg;return}
+if(d.k){b[d.k]=d.v;if(d.k=='type')delete b.model}
+else if(t.id=='back')b.step--;
+else if(t.id=='next'){const need=[['model'],['issue'],['day','time'],['way'],[]][b.step];if(need.some(k=>!b[k])){$('#err').textContent='Choose an option to continue.';return}
+if(b.step<4)b.step++;else{job={...b,id:'FX-'+Date.now().toString().slice(-6),s:0};save();b={step:0};location.hash='track';return}}
+else if(t.id=='cx'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to cancel';return}job=null;save()}
+else if(t.id=='re'){b={...job,step:2};location.hash='book';return}
+else if(t.id=='adv'){job.s=Math.min(job.s+1,5);save()}
+else return;draw()};
+onhashchange=()=>{draw(1);scrollTo(0,0)};draw(1);
+Object.keys(pages).forEach(k=>delete pages[k]);
+Object.assign(pages,{home:'Home',shop:'Shop',cart:'Cart',track:'Track',book:'Repair',services:'Services',pricing:'Pricing',pickup:'Pickup',portal:'My account',about:'About',faq:'FAQ',blog:'Blog',contact:'Contact'});
+const P=[],add=(brand,series,names,price,ram,rom)=>names.split(',').forEach((n,i)=>P.push({n,brand,series,price:price+i*100,ram,rom}));
+const A='iPhone',S='Samsung';
+add(A,'iPhone X–11','iPhone X,iPhone XS,iPhone 11,iPhone 11 Pro',149,['Standard'],[64,256]);
+add(A,'iPhone 12–13','iPhone 12,iPhone 12 Pro,iPhone 13,iPhone 13 Pro',249,['Standard'],[128,256,512]);
+add(A,'iPhone 14–15','iPhone 14,iPhone 14 Pro,iPhone 15,iPhone 15 Pro',399,['Standard'],[128,256,512]);
+add(A,'iPhone 16','iPhone 16e,iPhone 16,iPhone 16 Plus,iPhone 16 Pro,iPhone 16 Pro Max',499,['8 GB'],[128,256,512]);
+add(A,'iPhone 17','iPhone 17e,iPhone 17,iPhone Air,iPhone 17 Pro,iPhone 17 Pro Max',599,['Standard'],[256,512]);
+add(A,'iPhone 18 & Duo','iPhone 18 Pro,iPhone 18 Pro Max,iPhone Duo',1099,['12 GB'],[256,512,1024,2048]);
+add(S,'Galaxy S','Galaxy S21,Galaxy S22,Galaxy S23,Galaxy S24,Galaxy S25,Galaxy S25 Ultra,Galaxy S26,Galaxy S26+,Galaxy S26 Ultra',249,['8 GB','12 GB'],[128,256,512]);
+add(S,'Galaxy Note','Galaxy Note 10,Galaxy Note 20,Galaxy Note 20 Ultra',219,['8 GB','12 GB'],[128,256]);
+add(S,'Galaxy Z','Galaxy Z Flip6,Galaxy Z Flip7,Galaxy Z Flip8,Galaxy Z Fold6,Galaxy Z Fold7,Galaxy Z Fold8',599,['12 GB','16 GB'],[256,512,1024]);
+add(S,'Galaxy A','Galaxy A16,Galaxy A26,Galaxy A36,Galaxy A56',159,['6 GB','8 GB'],[128,256]);
+add(S,'Galaxy M & F','Galaxy M36,Galaxy F56',169,['6 GB','8 GB'],[128,256]);
+const C={Orange:'#ff6a00',Black:'#222',Red:'#e5173f',Green:'#0faa62',Purple:'#7b3ff2'},cn=Object.keys(C);
+let cart=[],order=null,sel={i:0},F={brand:'All',series:'All',q:''};
+try{const d=JSON.parse(localStorage.fxs);cart=d.cart;order=d.order}catch(e){}
+const keep=()=>{try{localStorage.fxs=JSON.stringify({cart,order})}catch(e){}};
+const gb=g=>g<1024?g+' GB':g/1024+' TB',money=n=>'$'+n.toLocaleString('en-US');
+const pic=(c,n,big)=>{const q=(k,x,y,w,h,r=0)=>`<i class="${k}" style="--x:${x};--y:${y};--w:${w};--h:${h||w};--r:${r}"></i>`,L=(x,y,w=19)=>q('l',x,y,w),F=(x,y)=>q('f',x,y,7),M=(x,y,w,h,r)=>q('m',x,y,w,h,r);
+let k;
+if(/1[78] Pro/.test(n))k=M(1,2,92,54,16)+L(6,6,21)+L(6,31,21)+L(30,18,21)+F(76,10)+F(77,42);
+else if(/Pro/.test(n))k=M(6,6,56,56,15)+L(10,10,22)+L(10,35,22)+L(35,22,22)+F(46,11)+F(46,48);
+else if(/Air/.test(n))k=M(3,4,88,28,14)+L(7,7,22)+F(72,14);
+else if(/Duo/.test(n))k=M(4,5,86,30,15)+L(9,9,21)+L(33,9,21)+F(72,16);
+else if(/1[67]e/.test(n))k=L(10,9,23)+F(40,17);
+else if(/iPhone (X|16|17)/.test(n))k=M(8,7,27,54,14)+L(11,10,21)+L(11,37,21)+F(43,30);
+else if(/iPhone/.test(n)){const d=/1[345]/.test(n);k=M(6,6,54,54,15)+L(10,10,22)+L(d?33:10,34,22)+F(42,d?13:28)}
+else if(/Flip/.test(n))k=L(52,10,22)+L(24,10,22)+F(12,17);
+else{k=L(9,8)+L(9,31)+L(9,54)+(/Ultra/.test(n)?L(34,20,17)+L(34,43,14):'')+F(36,8)}
+return `<div class="ph ${big?'big':''}" style="--c:${C[c]}">${k}</div>`};
+const opt=(k,a,f=x=>x)=>`<div class="chips">${a.map(x=>`<button class="chip ${sel[k]==x?'on':''}" data-o="${k}" data-v="${x}">${f(x)}</button>`).join('')}</div>`;
+const cost=()=>P[sel.i].price+P[sel.i].rom.indexOf(+sel.rom)*80+P[sel.i].ram.indexOf(sel.ram)*50;
+const card=i=>`<button class="card" data-p="${i}" data-n="${P[i].n.toLowerCase()}">${pic(cn[i%5],P[i].n)}<b>${P[i].n}</b><span>from ${money(P[i].price)}</span></button>`;
+V.home=()=>`<div class="hero"><div><h1>New phone or a quick fix?</h1><p>Shop iPhone and Galaxy, or book a repair in Tacoma.</p><a class="btn" href="#shop">Shop phones</a> <a class="btn alt" href="#book">Book repair</a></div><div class="fan">${pic('Green','iPhone 16 Pro',1)}${pic('Orange','iPhone 18 Pro',1)}${pic('Red','iPhone 17',1)}</div></div><div class="sec"><h2>Latest phones</h2><div class="grid">${['iPhone 18 Pro','iPhone Duo','Galaxy S26 Ultra','Galaxy Z Fold8'].map(n=>card(P.findIndex(p=>p.n==n))).join('')}</div></div>`;
+V.shop=()=>{const list=P.map((p,i)=>i).filter(i=>(F.brand=='All'||P[i].brand==F.brand)&&(F.series=='All'||P[i].series==F.series));
+const ch=(k,a)=>`<div class="chips">${['All',...a].map(x=>`<button class="chip ${F[k]==x?'on':''}" data-f="${k}" data-v="${x}">${x}</button>`).join('')}</div>`;
+return `<h1>Shop phones</h1><input id="q" placeholder="Search a model" aria-label="Search a model">${ch('brand',[A,S])}${ch('series',[...new Set(P.filter(p=>F.brand=='All'||p.brand==F.brand).map(p=>p.series))])}<div class="grid">${list.map(card).join('')}</div>`};
+V.product=()=>{const p=P[sel.i];if(!sel.rom){sel.rom=p.rom[0];sel.ram=p.ram[0];sel.col=cn[sel.i%5]}
+return `<a href="#shop">Back to shop</a><div class="two"><div class="box">${pic(sel.col,p.n,1)}</div><div><h2>${p.n}</h2><div class="price">${money(cost())}</div><h3>Colour</h3>${opt('col',cn)}<h3>Storage</h3>${opt('rom',p.rom,gb)}<h3>RAM</h3>${opt('ram',p.ram)}<button class="btn" id="addc">Add to cart</button><p>Sample price, options and colours.</p></div></div>`};
+V.cart=()=>cart.length?`<h1>Your cart</h1>${cart.map((c,i)=>`<div class="row item">${pic(c.col,c.n)}<div><h3>${c.n}</h3><p>${c.spec}</p><b>${money(c.price)}</b></div><button class="chip" data-rm="${i}">Remove</button></div>`).join('')}<div class="box sec"><div class="price">${money(cart.reduce((a,c)=>a+c.price,0))}</div><input placeholder="Full name"><input placeholder="Delivery address"><button class="btn" id="buy">Place demo order</button></div>`:`<h1>Your cart is empty</h1><a class="btn" href="#shop">Shop phones</a>`;
+const rep=V.track,st=['Ordered','Packed','Shipped','Out for delivery','Delivered'];
+V.track=()=>(order?`<div class="box"><h2>Order ${order.id}</h2><p>${order.count} item(s), ${money(order.total)}</p><div class="road"><i style="width:${order.s*25}%"></i><span style="left:${order.s*25}%">🚚</span></div><div class="tl">${st.map((x,i)=>`<div class="${i<=order.s?'done':''}">${x}</div>`).join('')}</div><button class="btn" id="move">Preview next step</button></div>`:'<div class="box"><p>No phone order yet.</p></div>')+`<div class="sec">${rep()}</div>`;
+const old=app.onclick;
+app.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.p){sel={i:+d.p};location.hash='product';return}
+if(d.o)sel[d.o]=d.v;else if(d.f){F[d.f]=d.v;if(d.f=='brand')F.series='All'}
+else if(d.rm){cart.splice(+d.rm,1);keep()}
+else if(t.id=='addc'){cart.push({n:P[sel.i].n,col:sel.col,price:cost(),spec:`${sel.col}, ${gb(+sel.rom)}, RAM: ${sel.ram}`});keep();location.hash='cart';return}
+else if(t.id=='buy'){order={id:'FXO-'+Date.now().toString().slice(-6),count:cart.length,total:cart.reduce((a,c)=>a+c.price,0),s:0};cart=[];keep();location.hash='track';return}
+else if(t.id=='move'){order.s=(order.s+1)%5;keep();const w=order.s*25+'%';app.querySelector('.road i').style.width=w;app.querySelector('.road span').style.left=w;app.querySelectorAll('.tl')[0].querySelectorAll('div').forEach((x,i)=>x.classList.toggle('done',i<=order.s));return}
+else return old(e);draw()};
+app.oninput=e=>{if(e.target.id=='q')app.querySelectorAll('.card').forEach(c=>c.hidden=!c.dataset.n.includes(e.target.value.toLowerCase()))};
+V.product||0;draw(1);
+let logged=true;
+const grid=(t,a,cls)=>`<div class="sec"><h2>${t}</h2><div class="grid">${a.map(([i,h,p],k)=>`<div class="tile ${cls||''}" style="--t:${['#c94700','#c8102e','#08794a','#6b2fd6','#111','#a3005c'][k%6]}"><em>${i}</em><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div>`;
+const home0=V.home;
+V.home=()=>home0()+grid('Repair services',[['📱','iPhone & Android','Screen, battery, port, camera'],['💻','Laptops','Keyboard, screen, storage'],['📲','iPad & tablets','Glass and charging'],['🎮','Other devices','Consoles and speakers']])
++grid('How your repair works',[['1','Book online','Pick device, issue and time'],['2','Drop off or pickup','We note the condition'],['3','Approve quote','No work before your OK'],['4','Repair','Status updates as we go'],['5','Quality check','Every function tested'],['6','Collect','With your warranty record']])
++grid('Why FIXTRIX',[['🆔','Repair ID','Each device is tracked'],['✅','Clear approval','You see the price first'],['🚚','Pickup option','Around Tacoma']])
++grid('Testimonials (sample)',[['★★★★★','“Quick screen fix.”','Sample customer'],['★★★★★','“Easy to track online.”','Sample customer'],['★★★★☆','“Clear price up front.”','Sample customer']])
++`<div class="sec"><h2>Common questions</h2><details><summary>Do you offer pickup?</summary><p>Yes, choose it while booking.</p></details><details><summary>Can I track my repair?</summary><p>Yes, on the Track page.</p></details></div><div class="cta sec"><h2>Device giving trouble?</h2><a class="btn alt" href="#book">Book a repair</a></div>`;
+V.portal=()=>logged?`<div class="cta"><h2>Hi, Alex 👋</h2><p>Demo account, signed in</p></div>`+grid('Overview',[['🛒',cart.length+' in cart','<a href="#cart">View cart</a>'],['📦',order?order.id:'No order yet','<a href="#track">Track</a>'],['🔧',job?job.id:'No repair yet','<a href="#book">Book repair</a>']])+`<div class="sec">${rows([['Invoices and payments','Appear after real payments are connected.'],['Warranty','Certificates appear after a repair.'],['Profile','Alex, alex@example.com']])}<br><button class="btn" id="out">Sign out</button></div>`:`<h1>Sign in</h1><div class="box"><input type="email" value="alex@example.com" aria-label="Email"><button class="btn" id="in">Sign in to demo</button></div>`;
+const old2=app.onclick;
+app.onclick=e=>{const t=e.target.closest('button');if(t&&(t.id=='in'||t.id=='out')){logged=t.id=='in';draw();return}old2(e)};
+draw(1);
+const directory=$('#directory'),menu=$('#menu');
+const links={shop:'Shop phones',book:'Book repair',track:'Track',portal:'My account',services:'Services',pricing:'Pricing',pickup:'Pickup',faq:'FAQ',blog:'Blog',policies:'Policies',cart:'Cart',admin:'Admin preview'};
+$('.links').innerHTML=Object.entries(links).map(([id,label],i)=>`<a href="#${id}" style="--t:${['#e8500a','#e5173f','#0faa62','#7b3ff2','#dd428c'][i%5]}">${label}</a>`).join('');
+function activeTab(){
+ const page=location.hash.slice(1)||'home';
+ for(const el of document.querySelectorAll('.dock a,.links a,.dock button')){
+ const active=el===menu?!['home','about','contact','cart'].includes(page):el.hash==='#'+page;
+ if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ }
+}
+menu.onclick=()=>{directory.showModal();menu.setAttribute('aria-expanded','true')};
+directory.onclick=e=>{if(e.target.closest('a,#closeMenu')||e.clientY<directory.getBoundingClientRect().top)directory.close()};
+directory.onclose=()=>menu.setAttribute('aria-expanded','false');
+addEventListener('hashchange',()=>{directory.close();activeTab()});
+matchMedia('(max-width:1024px)').onchange=()=>directory.close();
+activeTab();
+</script></body></html>
