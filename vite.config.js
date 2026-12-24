@@ -1,13 +1,18 @@
 ﻿import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pages } from "./src/pages.js";
-import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  build: { assetsInlineLimit: 64000 },
+export default defineConfig(({ mode, command }) => ({
+  esbuild: { jsx: "automatic" },
+  build: {
+    assetsInlineLimit: 64000,
+    rollupOptions: { input: ["index.html", "customer.html"] },
+  },
   server: {
     port: 5180,
-    proxy: mode === "live" && {
+    proxy: {
+      "/rider": "http://127.0.0.1:4100",
+      "/admin": "http://127.0.0.1:4100",
       "/api": {
         target: "http://127.0.0.1:4100",
         configure(proxy) {
@@ -19,20 +24,23 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
-    mode === "live" && react(),
     {
       name: "fixtrix-pages",
       transformIndexHtml: {
         order: "pre",
         handler(html) {
-          return mode === "live"
-            ? readFileSync("live.html", "utf8")
+          return mode === "live" ||
+            (command === "serve" && mode === "development")
+            ? html.replace(
+                '<html lang="en">',
+                '<html lang="en" data-connected>',
+              )
             : html;
         },
       },
       writeBundle({ dir }) {
         const template = readFileSync(dir + "/index.html", "utf8");
-        if (mode !== "live") {
+        {
           const standalone = template.replace(
             /<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g,
             (_, asset) =>
@@ -67,18 +75,6 @@ export default defineConfig(({ mode }) => ({
               ),
             );
           }
-          return;
-        }
-        for (const [path, title] of Object.entries(pages)) {
-          if (path === "home") continue;
-          mkdirSync(dir + "/" + path, { recursive: true });
-          writeFileSync(
-            dir + "/" + path + "/index.html",
-            template.replace(
-              /<title>.*?<\/title>/,
-              "<title>" + title.replaceAll("&", "&amp;") + " | FIXTRIX</title>",
-            ),
-          );
         }
       },
     },

@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8f7f4;
+  color: #1e222a;
+  font:
+    15px/1.55 Sora,
+    sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 5%;
+  background: white;
+  border-bottom: 1px solid #e6e4df;
+}
+header a {
+  color: #1e222a;
+  font-weight: 700;
+  text-decoration: none;
+}
+header b,
+header a:last-child,
+.fx summary,
+.fx a {
+  color: #a8401a;
+}
+header a:first-child {
+  letter-spacing: 2px;
+  font-size: 21px;
+}
+main {
+  max-width: 800px;
+  margin: 28px auto;
+  padding: 0 14px;
+}
+.fx.portal {
+  background: white;
+  padding: clamp(16px, 4vw, 38px);
+  border-radius: 24px;
+}
+.fx h2 {
+  margin: 0 0 18px;
+  font-size: 34px;
+}
+.fx article {
+  gap: 10px;
+}
+.fx p,
+.fx h3 {
+  margin: 0;
+}
+.fx button,
+.hours input:checked + span {
+  background: #ab421d;
+  font: inherit;
+  cursor: pointer;
+}
+.fx .soft,
+.estimate,
+.hours span {
+  background: #f3ede8;
+  color: #873611;
+}
+.fx form {
+  margin-top: 18px;
+}
+.fx input {
+  font: inherit;
+}
+.live-trip {
+  border-radius: 20px;
+  padding: 20px;
+  background: #1a2435;
+  color: white;
+  display: grid;
+  gap: 10px;
+}
+.live-trip svg {
+  width: 100%;
+  max-height: 230px;
+  background: #212d41;
+  border-radius: 14px;
+}
+.live-trip small {
+  color: #ffbb8c;
+  letter-spacing: 0.1em;
+}
+.live-trip p {
+  color: #d4ddeb;
+  font-size: 14px;
+}

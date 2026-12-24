@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import "./portal.css";
 import { articles, devices } from "./shop.js";
 function Login({ run }) {
@@ -202,12 +202,12 @@ export function Booking({ store, device, setDevice, service, setService }) {
             <option>Pickup</option>
           </select>
         </label>
-        {pickup && (
+        {
           <label>
-            Tacoma pickup address
+            {pickup ? "Pickup address" : "Service address"}
             <input name="address" required />
           </label>
-        )}
+        }
         <label>
           Full name
           <input name="name" required />
@@ -249,7 +249,92 @@ export function Booking({ store, device, setDevice, service, setService }) {
     </div>
   );
 }
-function Repair({ j, shop, run }) {
+function LiveTrip({ j, offline }) {
+  const [now,setNow]=useState(()=>Date.now());
+  useEffect(()=>{
+    const timer=setInterval(()=>setNow(Date.now()),5000);
+    return ()=>clearInterval(timer);
+  },[]);
+  const point =
+    !offline && j.trip?.position && now - j.trip.position.at < 60000
+      ? j.trip.position
+      : null;
+  const left = Math.ceil((Date.parse(j.eta) - now) / 60000);
+  const eta = new Date(j.eta).toLocaleTimeString("en-US", {
+    timeZone: "America/Los_Angeles",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  const dest = j.destination;
+  let dx, dy, meters, scale;
+  if (point && dest) {
+    dx = (point.lng - dest.lng) * 111320 * Math.cos((dest.lat * Math.PI) / 180);
+    dy = (dest.lat - point.lat) * 111320;
+    meters = Math.hypot(dx, dy);
+    scale = 68 / Math.max(150, 2 ** Math.ceil(Math.log2(Math.max(1, meters))));
+  }
+  return (
+    <section className="live-trip">
+      <small>RIDER · {j.rider}</small>
+      <h3>Estimated arrival {eta} PT</h3>
+      <p>
+        {left > 0
+          ? left + " min left · set by dispatch"
+          : "Waiting for an updated estimate"}
+      </p>
+      {point && dest && (
+        <>
+          <svg
+            viewBox="0 0 320 180"
+            role="img"
+            aria-label="Rider location relative to the address pin, north up"
+          >
+            <g fill="none" stroke="#495467">
+              <circle cx="160" cy="90" r="70" />
+              <circle cx="160" cy="90" r="45" />
+              <circle cx="160" cy="90" r="22" />
+              <path d="M160 16v148M76 90h168" />
+            </g>
+            <text x="16" y="24" fill="#ccc" fontSize="12">
+              ↑ N
+            </text>
+            <path
+              d={`M160 90l${dx * scale} ${dy * scale}`}
+              stroke="#ffb47f"
+              strokeWidth="2"
+              strokeDasharray="4 3"
+            />
+            <g transform="translate(160 90)">
+              <circle r="11" fill="#fff" />
+              <path d="M-6 0L0-6 6 0V6H-6Z" fill="#293849" />
+            </g>
+            <g transform={`translate(${160 + dx * scale} ${90 + dy * scale})`}>
+              <circle r="14" fill="#ffa26b44" />
+              <circle r="7" fill="#ff9653" stroke="#fff" strokeWidth="2" />
+            </g>
+          </svg>
+          <b>{(meters / 1609.344).toFixed(2)} mi straight-line distance</b>
+          <p>Orange dot · rider &nbsp; House · your pin</p>
+        </>
+      )}
+      {point ? (
+        <p>
+          GPS · {point.lat.toFixed(5)}, {point.lng.toFixed(5)} · ±
+          {point.accuracy} m<br />
+          Updated {new Date(point.at).toLocaleTimeString()}
+        </p>
+      ) : (
+        <p>
+          {offline
+            ? "Connection lost. Retrying…"
+            : "Waiting for a recent GPS update from the rider."}
+        </p>
+      )}
+      <p>{j.address}</p>
+    </section>
+  );
+}
+function Repair({ j, shop, run, offline }) {
   const act = (a, x) => run(a, { ...x, id: j.id });
   const paid = j.payments.reduce((s, p) => s + p.cents, 0) / 100;
   const invoice = [
@@ -275,7 +360,12 @@ function Repair({ j, shop, run }) {
   return (
     <article>
       <b>
-        {j.status} • {j.id}
+        {j.status === "Requested"
+          ? "Pending admin approval"
+          : j.deliveredAt
+            ? "Delivered"
+            : j.status}{" "}
+        • {j.id}
       </b>
       <h3>
         {j.model} · {j.storage}
@@ -283,6 +373,24 @@ function Repair({ j, shop, run }) {
       <p>
         {j.slot} PT · {j.method} · {j.issue}
       </p>
+      {["Out for pickup", "Out for delivery"].includes(j.status) && (
+        <LiveTrip j={j} offline={offline} />
+      )}
+      {j.status.startsWith("Arrived") && (
+        <p className="estimate">
+          {j.rider} has arrived at {j.address}.
+        </p>
+      )}
+      {j.finishBy &&
+        ["Received", "Quoted", "Authorized", "Repairing"].includes(
+          j.status,
+        ) && (
+          <p className="estimate">
+            Estimated completion · {j.finishBy} PT ({j.daysToRepair}{" "}
+            {j.daysToRepair === 1 ? "day" : "days"})
+          </p>
+        )}
+      {j.status === "Received" && <p>Device received by FIXTRIX.</p>}
       {j.condition && <p>Condition · {j.condition}</p>}
       {j.photo && <img alt="Inspection" src={j.photo} />}
       <p>
@@ -295,7 +403,9 @@ function Repair({ j, shop, run }) {
         </button>
       )}
       {shop.payments &&
-        !["Cancelled", "Rejected", "Completed"].includes(j.status) &&
+        !["Requested", "Cancelled", "Rejected", "Completed"].includes(
+          j.status,
+        ) &&
         paid < (j.approved ? j.quote : Math.min(j.estimate, 25)) && (
           <button onClick={() => act("pay")}>
             {j.approved ? "Pay balance" : "Pay deposit"} $
@@ -409,6 +519,13 @@ export function Portal({ store }) {
       ) : (
         <>
           <p>{shop.email}</p>
+          {!shop.staff && (
+            <small>
+              {store.offline
+                ? "Updates paused · reconnecting"
+                : "Automatic updates every 5 seconds"}
+            </small>
+          )}
           <button className="soft" onClick={() => run("logout")}>
             Sign out
           </button>{" "}
@@ -425,7 +542,13 @@ export function Portal({ store }) {
               />
               {jobs.length ? (
                 jobs.map((j) => (
-                  <Repair key={j.id} j={j} shop={shop} run={run} />
+                  <Repair
+                    key={j.id}
+                    j={j}
+                    shop={shop}
+                    run={run}
+                    offline={store.offline}
+                  />
                 ))
               ) : (
                 <p>No matching appointments.</p>

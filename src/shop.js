@@ -113,5 +113,58 @@ export function useShop() {
       queueMicrotask(() => run("sync", { id }));
     } else queueMicrotask(() => run("state"));
   }, []);
-  return { shop, run, notice, say };
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    if (!shop.email || shop.staff) return;
+    let disposed = false,
+      busy = false;
+    async function refresh() {
+      if (document.hidden || busy || disposed) return;
+      busy = true;
+      try {
+        const changes = await request("follow");
+        const changed =
+          changes.length !== shop.jobs.length ||
+          changes.some(
+            (v, i) =>
+              v.id !== shop.jobs[i]?.id ||
+              v.status !== shop.jobs[i]?.status ||
+              v.events !== shop.jobs[i]?.history.length,
+          );
+        const fresh = changed ? await request("state") : null;
+        if (!disposed) {
+          setOffline(false);
+          set((current) =>
+            current !== shop
+              ? current
+              : fresh || {
+                  ...current,
+                  jobs: current.jobs.map((j, i) => ({
+                    ...j,
+                    trip: changes[i].trip,
+                  })),
+                },
+          );
+        }
+      } catch {
+        if (!disposed) {
+          setOffline(true);
+          try {
+            const fresh = await request("state");
+            if (!disposed && !fresh.email) set(fresh);
+          } catch {}
+        }
+      } finally {
+        busy = false;
+      }
+    }
+    const timer = setInterval(refresh, 5000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      disposed = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [shop]);
+  return { shop, run, notice, say, offline };
 }
