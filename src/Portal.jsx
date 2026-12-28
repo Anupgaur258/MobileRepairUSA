@@ -216,12 +216,12 @@ export function Booking({ store, device, setDevice, service, setService }) {
           Phone
           <input name="phone" type="tel" required placeholder="+1…" />
         </label>
-        <label>
+        {shop.channels?.sms && <label>
           <input type="checkbox" name="sms" /> Send SMS updates
-        </label>
-        <label>
+        </label>}
+        {shop.channels?.whatsapp && <label>
           <input type="checkbox" name="whatsapp" /> Send WhatsApp updates
-        </label>
+        </label>}
         <label>
           <input type="checkbox" required name="authorized" /> I authorize
           inspection and accept the{" "}
@@ -238,7 +238,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
           </label>
         )}
         {shop.staff ? (
-          <a href="/admin">Open the staff dashboard</a>
+          <a href="/admin">Open the admin dashboard</a>
         ) : shop.email ? (
           <button>Request appointment →</button>
         ) : (
@@ -276,6 +276,8 @@ function LiveTrip({ j, offline }) {
   return (
     <section className="live-trip">
       <small>RIDER · {j.rider}</small>
+      {j.trip?.accepted ? <a href={"tel:" + j.trip.phone}>Call rider ? {j.trip.phone}</a> :
+        <p>{j.trip ? "Waiting for rider to accept" : "Awaiting a new assignment"}</p>}
       <h3>Estimated arrival {eta} PT</h3>
       <p>
         {left > 0
@@ -337,9 +339,27 @@ function LiveTrip({ j, offline }) {
 function Repair({ j, shop, run, offline }) {
   const act = (a, x) => run(a, { ...x, id: j.id });
   const paid = j.payments.reduce((s, p) => s + p.cents, 0) / 100;
-  const invoice = [
+  const invoice = j.invoice;
+  const usd = cents => "$" + (cents / 100).toFixed(2);
+  const documentText = invoice && [
+    "FIXTRIX | Tacoma, WA",
+    "Invoice " + invoice.number,
+    "Order " + j.id,
+    "Issued " + new Date(invoice.issuedAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }) + " PT",
+    "",
+    invoice.customer,
+    invoice.email,
+    invoice.device,
+    invoice.service,
+    "",
+    "Repair total " + usd(invoice.totalCents),
+    "Paid at handover " + usd(invoice.paidCents),
+    "Balance at handover " + usd(invoice.totalCents - invoice.paidCents),
+    "Warranty through " + invoice.warranty,
+  ].join("\n");
+  const receipts = [
     "FIXTRIX • Tacoma, WA",
-    j.quote ? "Invoice" : "Estimate",
+    j.invoice ? "Payment history" : j.quote ? "Quote" : "Estimate",
     j.id,
     j.name,
     j.email,
@@ -347,7 +367,7 @@ function Repair({ j, shop, run, offline }) {
     j.storage,
     j.issue,
     j.slot + " PT",
-    "Total $" + (j.quote ?? j.estimate),
+    (j.quote ?? j.estimate) == null ? "Quote after inspection" : "Total $" + (j.quote ?? j.estimate),
     ...j.payments.map((p) => p.at + " Receipt " + p.id + " $" + p.cents / 100),
     "Net paid $" + paid.toFixed(2),
     j.warranty
@@ -364,7 +384,9 @@ function Repair({ j, shop, run, offline }) {
           ? "Pending admin approval"
           : j.deliveredAt
             ? "Delivered"
-            : j.status}{" "}
+            : j.status.startsWith("Out for ") && !j.trip?.accepted
+              ? "Awaiting rider acceptance"
+              : j.status}{" "}
         • {j.id}
       </b>
       <h3>
@@ -394,7 +416,7 @@ function Repair({ j, shop, run, offline }) {
       {j.condition && <p>Condition · {j.condition}</p>}
       {j.photo && <img alt="Inspection" src={j.photo} />}
       <p>
-        {j.quote ? "Quote" : "Estimate"} ${j.quote ?? j.estimate} · Paid $
+        {(j.quote ?? j.estimate) == null ? "Quote after inspection" : (j.quote ? "Quote $" : "Estimate $") + (j.quote ?? j.estimate)} · Paid $
         {paid.toFixed(2)}
       </p>
       {j.status === "Quoted" && (
@@ -422,11 +444,20 @@ function Repair({ j, shop, run, offline }) {
           </button>
         </>
       )}
+      {invoice && (
+        <details>
+          <summary>Invoice {invoice.number} ? {usd(invoice.totalCents)}</summary>
+          <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{documentText}</pre>
+          <a download={invoice.number + ".txt"} href={"data:text/plain;charset=utf-8," + encodeURIComponent(documentText)}>
+            Download invoice
+          </a>
+        </details>
+      )}
       <a
         download={j.id + ".txt"}
-        href={"data:text/plain;charset=utf-8," + encodeURIComponent(invoice)}
+        href={"data:text/plain;charset=utf-8," + encodeURIComponent(receipts)}
       >
-        Download {j.quote ? "invoice" : "estimate"} & receipts
+        Download {invoice ? "receipts" : j.quote ? "quote & receipts" : "estimate & receipts"}
         {j.warranty ? " + warranty through " + j.warranty : ""}
       </a>
       <details>

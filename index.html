@@ -212,7 +212,12 @@ footer .logo b,footer a .ico,.dock [aria-current],.dock [aria-expanded=true]{col
 .bench-copy h2{font-size:clamp(30px,3.2vw,54px);letter-spacing:-.04em;line-height:1.14;margin:12px 0 24px}
 .bench-copy .accent{color:#ffad7c}
 .bench-steps{display:flex;gap:7px}
-.bench button{cursor:pointer;border:none;font:inherit;color:inherit}
+.bench.home-repair{grid-template-columns:minmax(0,1fr);margin-top:0}
+.home-repair .scene{max-height:clamp(310px,50vh,560px)}
+.home-repair .bench-copy{width:100%;max-width:680px;justify-self:center;text-align:center;padding:20px 24px 32px}
+.home-repair .bench-copy p{margin-inline:auto;max-width:54ch}
+.home-repair .bench-steps{max-width:420px;margin:auto}
+.bench-visual button,.bench button{cursor:pointer;border:none;font:inherit;color:inherit}
 .bench-steps button{flex:1;padding:13px 0;background:none}
 .bench-steps button:before{display:block;height:4px;background:linear-gradient(90deg,#ffa871 var(--done,0%),#ffffff30 0);content:"";border-radius:8px}
 .bench-copy h3{font-size:clamp(17px,1.5vw,23px);margin:8px 0 6px;line-height:1.3}
@@ -221,8 +226,8 @@ footer .logo b,footer a .ico,.dock [aria-current],.dock [aria-expanded=true]{col
 .bench-caption>*{grid-area:1/1}
 .bench-caption>[aria-hidden=true]{visibility:hidden}
 .bench-copy .btn{margin-top:16px;background:#ffad7c;color:#281a13}
-.bench .play{position:absolute;bottom:16px;left:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0b1422bc;border:1px solid #ffffff50}
-.bench .play:hover{background:#344560}
+.bench-visual .play{position:absolute;bottom:16px;left:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0b1422bc;border:1px solid #ffffff50}
+.bench-visual .play:hover{background:#344560}
 .bench button:focus-visible{outline:2px solid #ffbc93}
 @media(max-width:850px){
  .bench{grid-template-columns:1fr}
@@ -230,7 +235,7 @@ footer .logo b,footer a .ico,.dock [aria-current],.dock [aria-expanded=true]{col
  .bench-copy{padding:12px 24px 28px}
  .bench-copy h2{margin-bottom:6px}
  .bench-copy p{min-height:4.8em}
- .bench .play{bottom:6px;left:12px}
+ .bench-visual .play{bottom:6px;left:12px}
 }
 .wizard{max-width:1080px;margin:auto}
 .wizard h1{font-size:clamp(35px,5vw,52px)}
@@ -485,7 +490,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nav details').op
 $('header .logo').insertAdjacentHTML('afterbegin',icon('services'));
 $('#closeMenu').innerHTML=icon('close')+'Close';
 for(const a of document.querySelectorAll('footer .grid a,header .btn'))a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
-const symbols={Screen:'screen',Battery:'battery','Charging port':'cable',Camera:'camera',iPhone:'phone',Android:'phone','iPad or tablet':'tablet',Laptop:'laptop','Other electronics':'console','Visit the shop':'home','Pickup and drop-off':'pickup'};
+const symbols={Other:'services',Screen:'screen',Battery:'battery','Charging port':'cable',Camera:'camera',iPhone:'phone',Android:'phone','iPad or tablet':'tablet',Laptop:'laptop','Other electronics':'console','Visit the shop':'home','Pickup and drop-off':'pickup'};
 const issues={Screen:129,Battery:79,'Charging port':89,Camera:99};
 const steps=['Pending approval','Confirmed','Out for pickup','Arrived for pickup','Device received','Repair in progress','Quality check','Ready','Out for delivery','Arrived for delivery','Delivered'];
 let job=null;try{job=JSON.parse(localStorage.fx)}catch(e){}
@@ -535,7 +540,9 @@ async function loadStudio(){
  if(['#book','#pricing','#contact','#home',''].includes(location.hash))draw();
 }
 const modelName=()=>b.model==='Other'?b.custom:b.model;
-const serviceFor=()=>store?.services.find(s=>s.id===b.service);
+const otherRepair={id:'other-repair',title:'Other',amount:null};
+const repairLabel=()=>serviceFor()===otherRepair?'Other: '+(b.otherIssue||'').trim():serviceFor()?.title;
+const serviceFor=()=>b.service===otherRepair.id?otherRepair:store?.services.find(s=>s.id===b.service);
 const choices=(key,values,label=x=>x)=>`<div class="chips ${values.length>10?'options':''}">${values.map(x=>`<button type="button" aria-pressed="${b[key]===x}" class="chip ${b[key]===x?'on':''}" data-k="${key}" data-v="${clean(x)}">${clean(label(x))}</button>`).join('')}</div>`;
 const dayLabel=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const inputField=(key,label,type='text')=>`<label>${label}<input name="${key}" type="${type}" required maxlength="180" value="${clean(b[key])}"></label>`;
@@ -547,12 +554,12 @@ function wizard(){
  if(!store)return waitForData();
  const s=b.step,completed=s===7,percent=completed?100:Math.round(s/7*100);
  const service=serviceFor(),days=[...new Set(store.slots.map(x=>x.slice(0,10)))];
- const summary=[['Device',b.type],['Model',modelName()],['Storage',b.storage],['Repair',service?.title],['Appointment',b.day&&b.time?dayLabel(b.day)+' · '+b.time+' PT':''],['Handoff',b.way],['Name',b.name],['Phone',b.phone],['Address',b.address]];
+ const summary=[['Device',b.type],['Model',modelName()],['Storage',b.storage],['Repair',s>3?repairLabel():service?.title],['Appointment',b.day&&b.time?dayLabel(b.day)+' · '+b.time+' PT':''],['Handoff',b.way],['Name',b.name],['Phone',b.phone],['Address',b.address]];
  let content='';
  if(s===0)content='<h2>Choose your device</h2>'+choices('type',Object.keys(groups));
  if(s===1)content='<h2>Which model?</h2>'+(groups[b.type].length>10?'<input type="search" id="model-filter" placeholder="Search by model name" aria-label="Find your model">':'')+choices('model',groups[b.type])+(b.model==='Other'?inputField('custom','Enter device name and model'):'');
  if(s===2)content='<h2>How much storage?</h2><p>Choose the capacity on your device, or select Other / Not sure.</p>'+choices('storage',capacities);
- if(s===3)content='<h2>What needs fixing?</h2>'+choices('service',store.services.map(x=>x.id),id=>store.services.find(s=>s.id===id).title)+(service?`<p class="quote">${connected?'Starting estimate':'Sample estimate'} · $${service.amount}</p>`:'');
+ if(s===3)content='<h2>What needs fixing?</h2>'+choices('service',[...store.services.map(x=>x.id),otherRepair.id],id=>id===otherRepair.id?'Other':store.services.find(s=>s.id===id).title)+(service===otherRepair?`<label style="display:block;margin-top:20px">Describe the problem<textarea name="otherIssue" required maxlength="500" rows="4" placeholder="For example, my phone keeps restarting.">${clean(b.otherIssue||'')}</textarea></label><p>We will inspect your device and send a quote for your approval.</p>`:service?`<p class="quote">${connected?'Starting estimate':'Sample estimate'} · $${service.amount}</p>`:'');
  if(s===3&&service?.description)content+=`<div class="service-preview">${service.image?'<img alt="" src="'+clean(service.image)+'">':''}<p>${clean(service.description)}</p></div>`;
  if(s===4)content='<h2>Pick a date and time</h2><p>Tacoma · Pacific time</p>'+(!days.length?'<p>No openings available. Try again later.</p>':choices('day',days,dayLabel))+(days.includes(b.day)?choices('time',store.slots.filter(x=>x.startsWith(b.day)).map(x=>x.slice(11))):'');
  if(s===5){
@@ -561,9 +568,11 @@ function wizard(){
  if(connected)content+=inputField('name','Full name')+inputField('phone','Phone number','tel')+(store.email?`<p>Signed in as ${clean(store.email)}</p>`:`<h3>Customer account</h3><p>Use an account to track your repair.</p>${choices('auth',['Sign in','Register'])}${inputField('email','Email','email')}<label>Password<input name="password" type="password" minlength="10" autocomplete="${b.auth==='Register'?'new-password':'current-password'}" required placeholder="10 characters minimum"></label>`);
  else content+='<p>Demo booking for Alex. No personal details needed.</p>';
  }
- if(s===6)content='<h2>Review your booking</h2><p>Estimated repair · $'+service?.amount+'</p>'+(connected?'<label class="consent"><input name="authorized" type="checkbox" required> I authorize inspection. I will approve the final quote before repair.</label>':'<p>Demo only. No payment or appointment will be sent.</p>');
+ if(s===6)content='<h2>Review your booking</h2><p>'+(service===otherRepair?'Quote after inspection':'Estimated repair $'+service?.amount)+'</p>'+(connected?'<label class="consent"><input name="authorized" type="checkbox" required> I authorize inspection. I will approve the final quote before repair.</label>':'<p>Demo only. No payment or appointment will be sent.</p>');
  if(s===6&&connected){
-   content+='<label class="consent"><input type="checkbox" name="sms"> SMS repair updates</label><label class="consent"><input type="checkbox" name="whatsapp"> WhatsApp repair updates</label><p>For text updates, include the country code with your phone number.</p>';
+   if(store?.channels?.sms) content+='<label class="consent"><input type="checkbox" name="sms"> SMS repair updates</label>';
+   if(store?.channels?.whatsapp) content+='<label class="consent"><input type="checkbox" name="whatsapp"> WhatsApp repair updates</label>';
+   if(store?.channels?.sms || store?.channels?.whatsapp) content+='<p>For text updates, include the country code with your phone number.</p>';
  }
  if(completed)content=`<div class="success" role="status">${icon('check')}<h2>${connected?'Request received':'Demo booking saved'}</h2><strong>${clean(b.id)}</strong><p>${connected?'Awaiting confirmation from FIXTRIX.':'Pending admin approval · demo saved in this browser.'}</p><div class="chips"><a href="#track" class="btn">Track repair</a><button type="button" class="chip" id="again">New booking</button></div></div>`;
  return `<div class="wizard"><h1>Book a repair</h1><div class="progress-title"><b>${completed?'Booking submitted':'Step '+(s+1)+' of 7 · '+stages[s]}</b><strong>${percent}%</strong></div>
@@ -572,7 +581,7 @@ function wizard(){
  ${b.type?`<p class="selection">${[modelName()||b.type,b.storage,service?.title].filter(Boolean).map(clean).join(' · ')}</p>`:''}
  <div class="wizard-body"><form class="box" id="repair-form">${content}<p id="err" role="alert"></p>
  ${completed?'':`<div class="controls">${s?'<button type="button" class="chip" id="back">Back</button>':''}<button class="btn" type="submit" id="next">${s===6?'Confirm booking':'Continue'}</button></div>`}</form>
- <aside class="box"><h3>Your repair</h3>${summary.filter(([,v])=>v).map(([k,v])=>`<div><small>${k}</small><b>${clean(v)}</b></div>`).join('')||'<p>Your choices will appear here.</p>'}${service?`<div><small>Estimate</small><b>$${service.amount}</b></div>`:''}</aside></div></div>`;
+ <aside class="box"><h3>Your repair</h3>${summary.filter(([,v])=>v).map(([k,v])=>`<div><small>${k}</small><b>${clean(v)}</b></div>`).join('')||'<p>Your choices will appear here.</p>'}${service?`<div><small>Estimate</small><b>${service===otherRepair?'After inspection':'$'+service.amount}</b></div>`:''}</aside></div></div>`;
 }
 function pick(key,value){
  if(b[key]!==value){
@@ -591,13 +600,14 @@ app.addEventListener('input',e=>{
    const q=e.target.value.trim().toLowerCase();
    for(const el of app.querySelectorAll('[data-k="model"]'))el.hidden=el.dataset.v!=='Other'&&!el.dataset.v.toLowerCase().includes(q);
  }
- if(e.target.closest('#repair-form')&&['name','phone','address','email','custom'].includes(e.target.name))b[e.target.name]=e.target.value;
+ if(e.target.closest('#repair-form')&&['name','phone','address','email','custom','otherIssue'].includes(e.target.name))b[e.target.name]=e.target.value;
 });
 app.addEventListener('submit',async e=>{
  if(e.target.id!=='repair-form')return;
  e.preventDefault();
  if(pending||b.step>=7)return;
  const form=e.target,fields=Object.fromEntries(new FormData(form));
+ if(b.step===3&&serviceFor()===otherRepair&&!b.otherIssue?.trim()){$('#err').textContent='Describe the problem to continue.';return}
  const ok=[b.type,modelName()?.trim(),b.storage,serviceFor(),store.slots.includes(b.day+' '+b.time),b.way,true][b.step];
  if(!ok){$('#err').textContent='Choose an option to continue.';return}
  const draft=b, priorAmount=serviceFor()?.amount;
@@ -611,10 +621,10 @@ app.addEventListener('submit',async e=>{
  if(draft!==b)return;
  if(b.step===6){
    if(connected){
-     const saved=await api('book',{name:b.name,phone:b.phone,model:modelName(),device:b.type,storage:b.storage,service:b.service,slot:b.day+' '+b.time,method:b.way,address:b.address,destination:b.destination,authorized:!!fields.authorized,sms:!!fields.sms,whatsapp:!!fields.whatsapp,expectedAmount:serviceFor().amount});
+     const saved=await api('book',{name:b.name,phone:b.phone,model:modelName(),device:b.type,storage:b.storage,service:b.service,otherIssue:serviceFor()===otherRepair?b.otherIssue.trim():undefined,slot:b.day+' '+b.time,method:b.way,address:b.address,destination:b.destination,authorized:!!fields.authorized,sms:!!fields.sms,whatsapp:!!fields.whatsapp,expectedAmount:serviceFor().amount});
      draft.id=saved.id;
    }else{
-     const saved={model:modelName(),type:b.type,storage:b.storage,service:b.service,issue:serviceFor().title,day:b.day,time:b.time,way:b.way,id:b.reschedule||'FX-'+Date.now().toString().slice(-6),s:0};
+     const saved={model:modelName(),type:b.type,storage:b.storage,service:b.service,issue:repairLabel(),otherIssue:serviceFor()===otherRepair?b.otherIssue.trim():undefined,day:b.day,time:b.time,way:b.way,id:b.reschedule||'FX-'+Date.now().toString().slice(-6),s:0};
      localStorage.fx=JSON.stringify(saved);job=saved;b.id=saved.id;
    }
  }
@@ -635,10 +645,13 @@ const repairSequence=[
   ['Check every corner','We test brightness, color and touch response across the display before handover.']
 ];
 const repeatArt=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
-const bench=()=>`<section class="sec bench" aria-label="Screen repair demonstration">
-<div class="bench-visual">
+const repairVisual=()=>`<div class="bench-visual">
 <svg class="scene" viewBox="0 0 800 540" role="img" aria-label="An exploded view of a phone showing the cracked screen, internal components, precision screwdriver and replacement display">
 <defs>
+ <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#324563"/><stop offset="1" stop-color="#050912"/></linearGradient>
+ <radialGradient id="ground"><stop stop-color="#020713" stop-opacity=".8"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="graphite" x2=".4" y2="1"><stop stop-color="#404957"/><stop offset="1" stop-color="#111620"/></linearGradient>
+ <g id="optic"><circle r="12" fill="#070d18" stroke="#687586" stroke-width="2"/><circle r="7" fill="#1c3250"/><circle r="4"/><circle cx="-3" cy="-3" r="2" fill="#91c3ea"/></g>
  <linearGradient id="rim"><stop stop-color="#223451"/><stop offset=".04" stop-color="#aebbd1"/><stop offset=".09" stop-color="#394965"/><stop offset=".28" stop-color="#778397"/><stop offset=".72" stop-color="#253553"/><stop offset=".94" stop-color="#899bb8"/><stop offset="1" stop-color="#253450"/></linearGradient>
  <linearGradient id="shield" x2=".9" y2=".55"><stop stop-color="#dae1eb"/><stop offset=".32" stop-color="#7d8b9e"/><stop offset=".6" stop-color="#bbc4d2"/><stop offset="1" stop-color="#62718b"/></linearGradient>
  <linearGradient id="cell" x2=".35" y2="1"><stop stop-color="#303b50"/><stop offset="1" stop-color="#0d1421"/></linearGradient>
@@ -709,7 +722,9 @@ const bench=()=>`<section class="sec bench" aria-label="Screen repair demonstrat
 </g>
 </svg>
 <button class="play" type="button"></button>
-</div>
+</div>`;
+const bench=(home=false)=>`<section class="sec bench${home?" home-repair":""}" aria-label="Screen repair demonstration">
+${repairVisual()}
 <div class="bench-copy"><small>INSIDE THE REPAIR</small><h2>Screen replacement</h2>
 <div class="bench-steps">${repairSequence.map(([label],i)=>`<button type="button" data-step="${i}" aria-label="Step ${i+1}: ${label}"></button>`).join('')}</div>
 <div class="bench-caption">${repairSequence.map(([label,copy],i)=>`<div aria-hidden="true"><h3>0${i+1} / ${label}</h3><p>${copy}</p></div>`).join('')}</div>
@@ -730,7 +745,7 @@ function animateBench(section){
  const screen=find('[data-screen]'),cracks=find('[data-cracks]'),driver=find('[data-driver]'),bolt=find('[data-bolt]'),turn=find('[data-turn]'),tested=find('[data-tested]'),sweep=find('[data-sweep]');
  const play=find('.play'),steps=[...section.querySelectorAll('[data-step]')];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- let paused=reduced.matches,visible=false,t=paused?1.45:0,lastStep=-1,frame,last;
+ let paused=reduced.matches,visible=false,t=(paused || section.classList.contains('home-repair'))?1.45:0,lastStep=-1,frame,last;
  const clamp=n=>Math.max(0,Math.min(1,n));
  function paint(){
    const index=Math.floor(t);
@@ -775,7 +790,8 @@ function animateBench(section){
 function draw(anim){
  if(connected&&['#track','#portal','#admin'].includes(location.hash)){location.replace(location.hash==='#admin'?'/admin':'/customer.html'+location.search);return}
  releaseBench();const r=V[location.hash.slice(1)]?location.hash.slice(1):'home';app.innerHTML=`<div ${anim?'class="view"':''}>${V[r]()}</div>`;
-releaseBench=$('.bench')?animateBench($('.bench')):()=>{};
+const cleanups=Array.from(app.querySelectorAll('.bench'), section=>animateBench(section));
+releaseBench=()=>cleanups.forEach(cleanup=>cleanup());
 // Leave trailing emoji outside the accent and preserve the heading's accessible text.
 for(const heading of app.querySelectorAll('h1,h2')){
   const text=heading.textContent;
@@ -886,17 +902,16 @@ const journey=()=>`<section class="sec journey" aria-labelledby="journey-title">
 <ol>${journeyScenes.map(([title,copy,color,art],index)=>`<li><div class="illustration" style="--matte:${color}"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="134" rx="104" ry="15" fill="url(#ground)"/>${art}</svg></div><span class="number">0${index+1}</span><div class="caption"><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}</ol></section>`;
 
 const grid=(t,a)=>`<div class="sec"><h2>${t}</h2><div class="grid">${a.map(([i,h,p],k)=>`<div class="tile" style="--t:${['#8b4933','#3b455e','#365751','#584c61','#30323a','#73424a'][k%6]}"><em class="${i.startsWith('★')?'rating':''}">${i.startsWith('★')?icon('star').repeat(i.length):/^\d$/.test(i)?i:icon(i)}</em><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div>`;
-V.home=()=>`<div class="hero"><div><h1>Broken device? Let’s fix it.</h1><p>Phone, tablet and laptop repairs in Tacoma. Get an estimate, book a time and track your repair.</p><a class="btn" href="#book">Book repair</a> <a class="btn alt" href="#pricing">Pricing</a></div><div class="fan" aria-hidden="true">${pic('blue')}${pic('orange')}${pic('silver')}</div></div>`
+V.home=()=>bench(true)+`<div class="hero sec"><div><h1>Broken device? Let’s fix it.</h1><p>Phone, tablet and laptop repairs in Tacoma. Get an estimate, book a time and track your repair.</p><a class="btn" href="#book">Book repair</a> <a class="btn alt" href="#pricing">Pricing</a></div><div class="fan" aria-hidden="true">${pic("blue")}${pic("orange")}${pic("silver")}</div></div>`
 +`<section class="sec"><h2>Repair services</h2>${repairCards()}</section>`
-+bench()
 +journey()
-+grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],['pickup','Pickup option','Around Tacoma']])
++grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],['pickup','Our Service Locations','Tacoma, Lakewood, Puyallup, DuPont, Federal Way, Auburn, Kent, Spanaway, Fife, Gig Harbor, University Place, Olympia & surrounding areas']])
 +grid('Testimonials (sample)',[['★★★★★','“Quick screen fix.”','Sample customer'],['★★★★★','“Easy to track online.”','Sample customer'],['★★★★☆','“Clear price up front.”','Sample customer']])
 +`<div class="sec"><h2>Common questions</h2><details><summary>Do you offer pickup?</summary><p>Yes, choose it while booking.</p></details><details><summary>Can I track my repair?</summary><p>Yes, on the Track page.</p></details></div><div class="cta sec"><h2>Device giving trouble?</h2><a class="btn alt" href="#book">Book a repair</a></div>`;
 V.portal=()=>logged?`<div class="cta"><h2>Hi, Alex</h2><p>Demo account, signed in</p></div>`+grid('Overview',[['track',job?job.id:'No repair yet','<a href="#track">Track repair</a>'],['book','Appointments','<a href="#book">Book repair</a>'],['contact','Support','<a href="#contact">Contact us</a>']])+`<div class="sec">${rows([['Warranty','Certificates appear after a repair.'],['Profile','Alex, alex@example.com']])}<br><button class="btn" id="out">Sign out</button></div>`:`<h1>Sign in</h1><div class="box"><input type="email" value="alex@example.com" aria-label="Email"><button class="btn" id="in">Sign in to demo</button></div>`;
 if(connected){
- links.admin='Staff sign in';
- document.querySelector('footer [href="#admin"]').lastChild.textContent='Staff sign in';
+ links.admin='Admin Login';
+ document.querySelector('footer [href="#admin"]').lastChild.textContent='Admin Login';
  document.querySelector('footer .w>p:last-child').textContent='FIXTRIX · Tacoma, Washington';
  V.contact=()=>`<h1>Contact us</h1><div class="box"><h2>FIXTRIX</h2><p>${clean(store?.studio?.address||'Tacoma, Washington')}</p><div class="chips">${store?.studio?.phone?'<a class="chip" href="tel:'+clean(store.studio.phone)+'">'+clean(store.studio.phone)+'</a>':''}${store?.studio?.email?'<a class="chip" href="mailto:'+clean(store.studio.email)+'">'+clean(store.studio.email)+'</a>':''}<a class="btn" href="#portal">Repair support</a></div></div>`;
  loadStudio();
