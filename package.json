@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:live": "vite build --mode live"
+    "build:live": "vite build --mode live",
+    "test": "node test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/sora": "^5.3.1",

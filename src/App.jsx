@@ -76,7 +76,7 @@ const faqList = [
   ],
   [
     "Do repairs include a warranty?",
-    "Eligible repairs include a limited 90-day workmanship and parts warranty. Coverage and exclusions are provided with your final repair authorization.",
+    "Eligible repairs include a limited one-year workmanship and parts warranty. Coverage and exclusions are provided with your final repair authorization.",
   ],
 ];
 const mainNav = [
@@ -242,7 +242,7 @@ function App() {
 
             <section className="trust-strip">
               <div>
-                <ShieldCheck size={18} /> 90-day repair warranty
+                <ShieldCheck size={18} /> one-year repair warranty
               </div>
               <i />
               <div>

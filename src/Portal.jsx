@@ -106,6 +106,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
             "book",
             {
               ...fields,
+              authorized: fields.authorized === "on",
               device,
               model: fields.custom || selected,
               service: item?.id,
@@ -209,6 +210,10 @@ export function Booking({ store, device, setDevice, service, setService }) {
           </label>
         }
         <label>
+          Repair description (optional)
+          <textarea name="description" maxLength={500} />
+        </label>
+        <label>
           Full name
           <input name="name" required />
         </label>
@@ -238,7 +243,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
           </label>
         )}
         {shop.staff ? (
-          <a href="/admin">Open the admin dashboard</a>
+          <p>Staff session active.</p>
         ) : shop.email ? (
           <button>Request appointment →</button>
         ) : (
@@ -550,6 +555,7 @@ export function Portal({ store }) {
       ) : (
         <>
           <p>{shop.email}</p>
+          {shop.guest && <p>Guest tracking stays in this browser for 30 days from your first booking. Save your repair ID before signing out.</p>}
           {!shop.staff && (
             <small>
               {store.offline
@@ -562,7 +568,7 @@ export function Portal({ store }) {
           </button>{" "}
           <button onClick={() => run("state")}>Refresh</button>
           {shop.staff ? (
-            <a href="/admin">Go to admin</a>
+            <p>Staff session active.</p>
           ) : (
             <>
               <input

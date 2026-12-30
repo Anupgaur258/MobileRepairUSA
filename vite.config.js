@@ -62,7 +62,6 @@ export default defineConfig(({ mode, command }) => ({
             "book",
             "track",
             "portal",
-            "admin",
           ];
           for (const path of new Set(routes)) {
             const hash = aliases[path] || path.split("/")[0];

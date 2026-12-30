@@ -50,7 +50,7 @@ export const articles = {
   "Refund policy":
     "Cancel before inspection in your portal. For paid bookings, request a refund in the repair message thread. Staff review and issue eligible refunds to the original payment method. Cancellation alone does not issue a refund.",
   "Warranty policy":
-    "Our proposed 90-day limited warranty covers defects in replaced parts or workmanship. New damage and unrelated faults are excluded. Send your repair ID and describe the issue through your portal.",
+    "Our one-year limited warranty covers defects in replaced parts or workmanship. New damage and unrelated faults are excluded. Send your repair ID and describe the issue through your portal.",
   "Battery care guide":
     "Look at battery health and daily usage together. A single app can account for sudden drain. Compare a few normal days after updating apps. If runtime stays short or the phone shuts down with charge left, book a battery diagnostic.",
   "Device data guide":
