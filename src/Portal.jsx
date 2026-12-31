@@ -188,7 +188,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
         </label>
         {item && (
           <div className="estimate">
-            {item.image && <img src={item.image} alt="" />}
+            {item.image && <img src={item.image} alt={item.title} />}
             <strong>From ${item.amount}</strong> {item.description}
           </div>
         )}
@@ -419,7 +419,7 @@ function Repair({ j, shop, run, offline }) {
         )}
       {j.status === "Received" && <p>Device received by FIXTRIX.</p>}
       {j.condition && <p>Condition · {j.condition}</p>}
-      {j.photo && <img alt="Inspection" src={j.photo} />}
+      {j.photo && <img alt={`Inspection of ${j.model}`} src={j.photo} />}
       <p>
         {(j.quote ?? j.estimate) == null ? "Quote after inspection" : (j.quote ? "Quote $" : "Estimate $") + (j.quote ?? j.estimate)} · Paid $
         {paid.toFixed(2)}

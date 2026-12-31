@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { pages } from "./src/pages.js";
 
-for (const route of ["", ...Object.keys(pages)]) {
-  const html = readFileSync("dist/" + route + "/index.html", "utf8");
+{
+  const html = readFileSync("dist/index.html", "utf8");
+  assert.ok(!existsSync("dist/services/index.html"));
+  assert.match(html, /<main class="w" id="app"><\/main>/);
   assert.match(html, /<html lang="en" data-connected>/);
   assert.ok(html.includes("How much storage?"));
   assert.ok(html.includes("Confirm booking"));
@@ -17,4 +18,4 @@ for (const page of ["index", "customer"]) {
   assert.ok(assets.length);
   for (const [, asset] of assets) assert.ok(existsSync("dist" + asset), asset);
 }
-console.log("Live routes and referenced build assets passed");
+console.log("Live template and referenced build assets passed");

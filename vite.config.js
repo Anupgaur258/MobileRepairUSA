@@ -39,6 +39,8 @@ export default defineConfig(({ mode, command }) => ({
         },
       },
       writeBundle({ dir }) {
+        // Live routes are rendered by the backend, including custom slugs.
+        if (mode === "live") return;
         const template = readFileSync(dir + "/index.html", "utf8");
         {
           const standalone = template.replace(
