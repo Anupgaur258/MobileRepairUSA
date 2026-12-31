@@ -565,11 +565,12 @@ function wizard(){
  if(s===5){
  content='<h2>Handoff & details</h2>'+choices('way',['Pickup','Drop-off'])+inputField('address',connected?'Full service address, city and ZIP':'Demo address · use a sample address');
  if(connected)content+='<p>At this address now? Add a pin to see the rider’s straight-line distance. Only use your location if it matches the address.</p><button class="chip" type="button" id="pin">'+(b.destination?'Remove address pin':'Use my location here')+'</button><p id="pin-state" role="status">'+(b.destination?'Pin set for this booking.':'')+'</p>';
- if(connected)content+=inputField('name','Full name')+inputField('phone','Phone number','tel')+(store.email?`<p>Signed in as ${clean(store.email)}</p>`:`<h3>Customer account</h3><p>Guests can track repairs in this browser for 30 days.</p>${choices('auth',['Sign in','Register','Guest'])}${inputField('email','Email','email')}${b.auth==='Guest'?'':`<label>Password<input name="password" type="password" minlength="10" autocomplete="${b.auth==='Register'?'new-password':'current-password'}" required placeholder="10 characters minimum"></label>`}`);
+ if(connected)content+=inputField('name','Full name')+inputField('phone','Phone number','tel')+(store.email?`<p>${store.guest?'Guest tracking in this browser for':'Signed in as'} ${clean(store.email)}</p>`:`<h3>Customer account</h3><p>Guests can track repairs in this browser for 30 days.</p>${choices('auth',['Sign in','Register','Guest'])}${inputField('email','Email','email')}${b.auth==='Guest'?'':`<label>Password<input name="password" type="password" minlength="10" autocomplete="${b.auth==='Register'?'new-password':'current-password'}" required placeholder="10 characters minimum"></label>`}`);
  else content+='<p>Demo booking for Alex. No personal details needed.</p>';
  }
  if(s===6)content='<h2>Review your booking</h2><p>'+(service===otherRepair?'Quote after inspection':'Estimated repair $'+service?.amount)+'</p>'+(connected?'<label class="consent"><input name="authorized" type="checkbox" required> I authorize inspection. I will approve the final quote before repair.</label>':'<p>Demo only. No payment or appointment will be sent.</p>');
  if(s===6&&connected){
+   content+='<p><a href="/policies" target="_blank" rel="noopener">Review repair terms, refunds and warranty</a></p>';
    if(store?.channels?.sms) content+='<label class="consent"><input type="checkbox" name="sms"> SMS repair updates</label>';
    if(store?.channels?.whatsapp) content+='<label class="consent"><input type="checkbox" name="whatsapp"> WhatsApp repair updates</label>';
    if(store?.channels?.sms || store?.channels?.whatsapp) content+='<p>For text updates, include the country code with your phone number.</p>';
@@ -613,6 +614,7 @@ app.addEventListener('submit',async e=>{
  const draft=b, priorAmount=serviceFor()?.amount;
  pending=true;form.inert=true;
  try{
+ if(connected&&b.step===5&&store.staff)throw Error('Sign out of the staff account before booking a customer repair.');
  if(connected&&b.step===5&&!store.email&&b.auth!=='Guest'){
    await api(b.auth==='Register'?'register':'login',{email:b.email,password:fields.password});
    store=await api('state');
@@ -623,6 +625,7 @@ app.addEventListener('submit',async e=>{
    if(connected){
      const saved=await api('book',{email:b.email,name:b.name,phone:b.phone,model:modelName(),device:b.type,storage:b.storage,service:b.service,description:(b.otherIssue||'').trim(),slot:b.day+' '+b.time,method:b.way,address:b.address,destination:b.destination,authorized:!!fields.authorized,sms:!!fields.sms,whatsapp:!!fields.whatsapp,expectedAmount:serviceFor().amount});
      draft.id=saved.id;
+     if(!store.email)store={...store,email:b.email,guest:true};
    }else{
      const saved={model:modelName(),type:b.type,storage:b.storage,service:b.service,issue:repairLabel(),description:(b.otherIssue||'').trim(),day:b.day,time:b.time,way:b.way,id:b.reschedule||'FX-'+Date.now().toString().slice(-6),s:0};
      localStorage.fx=JSON.stringify(saved);job=saved;b.id=saved.id;
@@ -839,12 +842,12 @@ if(t.id==='pin'){
 }
 if(d.k){pick(d.k,d.v);return}
 if(t.id==='back'||d.jump!==undefined){b.step=d.jump!==undefined?+d.jump:b.step-1;draw();scrollTo(0,0);return}
-if(t.id==='again'){b={step:0};draw();return}
+if(t.id==='again'){b={step:0};draw();if(connected)loadStudio();return}
 if(t.id==='cx'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to cancel';return}job=null;save()}
 else if(t.id=='re'){b={...job,model:job.model,step:4,reschedule:job.id};location.hash='book';return}
 else if(t.id=='adv'){job.s=Math.min(job.s+1,steps.length-1);save()}
 else return;draw()};
-onhashchange=()=>{if(location.hash!=='#book'&&b.step===7)b={step:0};draw(1);scrollTo(0,0);if(connected&&['#book','#pricing'].includes(location.hash))loadStudio()};
+onhashchange=()=>{if(location.hash!=='#book'&&b.step===7)b={step:0};draw(1);scrollTo(0,0);if(connected&&['#book','#pricing','#contact'].includes(location.hash))loadStudio()};
 const pic=finish=>`<div class="handset ${finish}"><div class="plate"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i><i class="mic"></i><i class="lidar"></i></div></div>`;
 let logged=true;
 const animateArt=(action,art,delay=0)=>`<g class="motion" style="--action:${action};--delay:${delay}s">${art}</g>`;
@@ -912,7 +915,7 @@ V.home=()=>bench(true)+`<div class="hero sec"><div><h1>Broken device? Let’s fi
 +`<section class="sec"><h2>Repair services</h2>${repairCards()}</section>`
 +journey()
 +grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],['pickup','Our Service Locations','Tacoma, Lakewood, Puyallup, DuPont, Federal Way, Auburn, Kent, Spanaway, Fife, Gig Harbor, University Place, Olympia & surrounding areas']])
-+grid('Testimonials (sample)',[['★★★★★','“Quick screen fix.”','Sample customer'],['★★★★★','“Easy to track online.”','Sample customer'],['★★★★☆','“Clear price up front.”','Sample customer']])
++(store?.reviews?.length ? grid('Customer reviews',store.reviews.slice(0,3).map(text=>['report','Repair feedback',clean(text)])) : '')
 +`<div class="sec"><h2>Common questions</h2><details><summary>Do you offer pickup?</summary><p>Yes, choose it while booking.</p></details><details><summary>Can I track my repair?</summary><p>Yes, on the Track page.</p></details></div><div class="cta sec"><h2>Device giving trouble?</h2><a class="btn alt" href="#book">Book a repair</a></div>`;
 V.portal=()=>logged?`<div class="cta"><h2>Hi, Alex</h2><p>Demo account, signed in</p></div>`+grid('Overview',[['track',job?job.id:'No repair yet','<a href="#track">Track repair</a>'],['book','Appointments','<a href="#book">Book repair</a>'],['contact','Support','<a href="#contact">Contact us</a>']])+`<div class="sec">${rows([['Warranty','Certificates appear after a repair.'],['Profile','Alex, alex@example.com']])}<br><button class="btn" id="out">Sign out</button></div>`:`<h1>Sign in</h1><div class="box"><input type="email" value="alex@example.com" aria-label="Email"><button class="btn" id="in">Sign in to demo</button></div>`;
 if(connected){
