@@ -95,7 +95,7 @@ export function useShop() {
       }
       set(await request("state"));
       say(
-        result?.id && action === "book"
+        action==="pinSend" ? "If eligible, check your mobile for an SMS code." : result?.id && action === "book"
           ? "Request received • " + result.id
           : action === "state"
             ? ""

@@ -1,42 +1,24 @@
 ﻿import { useEffect, useState } from "react";
 import "./portal.css";
 import { articles, devices } from "./shop.js";
-function Login({ run }) {
-  const [register, toggle] = useState(false);
-  return (
-    <form
-      className="fx"
-      onSubmit={(e) => {
-        e.preventDefault();
-        run(
-          register ? "register" : "login",
-          Object.fromEntries(new FormData(e.target)),
-        );
-      }}
-    >
-      <h3>{register ? "Create your account" : "Customer sign in"}</h3>
-      <label>
-        Email
-        <input name="email" type="email" required />
-      </label>
-      <label>
-        Password
-        <input
-          type="password"
-          name="password"
-          minLength={10}
-          placeholder="10 characters minimum"
-          required
-        />
-      </label>
-      <button>{register ? "Register" : "Sign in"}</button>
-      <button type="button" className="soft" onClick={() => toggle(!register)}>
-        {register
-          ? "Already registered? Sign in"
-          : "New customer? Create account"}
-      </button>
-    </form>
-  );
+function Login({run,recovery}) {
+ const [mode,setMode]=useState("pinLogin");
+ const legacy=mode==="login",reset=mode==="pinReset";
+ return <form className="fx" onSubmit={e=>{
+   e.preventDefault();
+   const values=Object.fromEntries(new FormData(e.currentTarget));
+   run(mode,values);
+ }}>
+ <h3>{legacy?"Existing email account":reset?"Reset PIN":"My bookings"}</h3>
+ {legacy?<><label>Email<input name="email" type="email" required/></label><label>Password<input type="password" name="password" required/></label></>:<>
+ <label>Registered mobile<input type="tel" name="phone" autoComplete="tel" required/></label>
+ {reset&&<><button type="button" onClick={e=>run("pinSend",{phone:e.currentTarget.form.elements.phone.value})}>Request SMS code</button><label>SMS code<input name="code" inputMode="numeric" autoComplete="one-time-code" required/></label></>}
+ <label>{reset?"New six-digit PIN":"Six-digit PIN"}<input name="pin" type="password" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required autoComplete={reset?"new-password":"current-password"}/></label></>}
+ <button>{reset?"Reset and sign in":"Sign in"}</button>
+ <button type="button" className="soft" onClick={()=>setMode(legacy||reset?"pinLogin":"login")}>{legacy||reset?"Mobile sign in":"Use existing email account"}</button>
+ {!legacy&&!reset&&(recovery?<button type="button" className="soft" onClick={()=>setMode("pinReset")}>Forgot PIN?</button>:<p>SMS reset is unavailable. <a href="/contact">Contact FIXTRIX</a> for help.</p>)}
+ <a href="/booking">First visit? Create a PIN when booking</a>
+ </form>;
 }
 function Schedule({ slots }) {
   const [date, set] = useState("");
@@ -250,7 +232,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
           <p>Sign in below to submit your request.</p>
         )}
       </form>
-      {!shop.email && <Login run={run} />}
+      {!shop.email && <Login run={run} recovery={shop.pinRecovery} />}
     </div>
   );
 }
@@ -261,7 +243,7 @@ function LiveTrip({ j, offline }) {
     return ()=>clearInterval(timer);
   },[]);
   const point =
-    !offline && j.trip?.position && now - j.trip.position.at < 60000
+    !offline && j.trip?.position && now - j.trip.position.timestamp < 60000
       ? j.trip.position
       : null;
   const left = Math.ceil((Date.parse(j.eta) - now) / 60000);
@@ -328,7 +310,7 @@ function LiveTrip({ j, offline }) {
         <p>
           GPS · {point.lat.toFixed(5)}, {point.lng.toFixed(5)} · ±
           {point.accuracy} m<br />
-          Updated {new Date(point.at).toLocaleTimeString()}
+          Updated {new Date(point.timestamp).toLocaleTimeString()}
         </p>
       ) : (
         <p>
@@ -395,14 +377,15 @@ function Repair({ j, shop, run, offline }) {
         • {j.id}
       </b>
       <h3>
-        {j.model} · {j.storage}
+        {j.device} {j.model} · {j.storage}
       </h3>
       <p>
-        {j.slot} PT · {j.method} · {j.issue}
+        Booked {new Date(j.authorized || j.history[0]?.at).toLocaleDateString()}<br/>{j.slot} PT · {j.method} · {j.issue}
       </p>
       {["Out for pickup", "Out for delivery"].includes(j.status) && (
         <LiveTrip j={j} offline={offline} />
       )}
+      <p>{j.address} {j.description && <><br/>{j.description}</>}</p>
       {j.status.startsWith("Arrived") && (
         <p className="estimate">
           {j.rider} has arrived at {j.address}.
@@ -424,6 +407,8 @@ function Repair({ j, shop, run, offline }) {
         {(j.quote ?? j.estimate) == null ? "Quote after inspection" : (j.quote ? "Quote $" : "Estimate $") + (j.quote ?? j.estimate)} · Paid $
         {paid.toFixed(2)}
       </p>
+      {j.quote!=null&&<p>Balance ${Math.max(0,j.quote-paid).toFixed(2)} {j.estimate!=null&&<> / Initial estimate ${j.estimate}</>}</p>}
+      {j.status==="Ready" && (j.delivery==="Requested"||(!j.delivery&&j.method==="Pickup")?<p>Return delivery awaiting dispatch</p>:<><p>{j.delivery==="Declined"?"Delivery declined. Contact the shop to arrange collection.":"Ready for collection."}</p><button onClick={()=>act("requestDelivery")}>Request delivery to {j.address}</button></>)}
       {j.status === "Quoted" && (
         <button onClick={() => act("approve", { quote: j.quote })}>
           Approve ${j.quote} and authorize repair
@@ -551,7 +536,7 @@ export function Portal({ store }) {
         </p>
       )}
       {!shop.email ? (
-        <Login run={run} />
+        <Login run={run} recovery={shop.pinRecovery} />
       ) : (
         <>
           <p>{shop.email}</p>
