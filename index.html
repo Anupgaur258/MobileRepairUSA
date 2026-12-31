@@ -564,6 +564,14 @@ async function api(action,fields={}){
  if(!res.ok)throw Error(data.error||'Request failed');
  return data;
 }
+document.addEventListener("click",async e=>{
+ if(e.target.id!=="send-code")return;
+ const button=e.target,result=document.querySelector("#sms-result");
+ button.disabled=true;
+ try{await api("enrollSend",{phone:b.phone});result.textContent="SMS requested. Enter the code sent to your mobile."}
+ catch(error){result.textContent=error.message}
+ finally{button.disabled=false}
+});
 async function loadStudio(){
  try{store=await api('state');fault=''}catch(e){fault=e.message}
  if(['#book','#pricing','#contact','#home',''].includes(location.hash))draw();
@@ -600,8 +608,9 @@ function wizard(){
  }
  if(s===6)content='<h2>Review your booking</h2><p>'+(service===otherRepair?'Quote after inspection':'Estimated repair $'+service?.amount)+'</p>'+(connected?'<label class="consent"><input name="authorized" type="checkbox" required> I authorize inspection. I will approve the final quote before repair.</label>':'<p>Demo only. No payment or appointment will be sent.</p>');
  if(s===6&&connected){
-   if(!store.email)content+='<label>Six-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label><p>Choose a PIN to create your account with this booking. Returning customers, enter your existing PIN. <a href="/customer.html">My bookings and PIN help</a></p>';
+   if(!store.email)content+='<label>Six-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label><p>Returning customers, enter your existing PIN. New customers, choose a PIN and verify your mobile below. <a href="/customer.html">My bookings and PIN help</a></p>';
    content+='<p><a href="/policies" target="_blank" rel="noopener">Review repair terms, refunds and warranty</a></p>';
+   if(!store.email)content+=store.pinRecovery?'<button type="button" class="chip" id="send-code">Send verification SMS</button><p role="status" id="sms-result"></p><label>SMS code for new accounts<input name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="10"></label>':'<p>New bookings require phone verification. SMS setup is unavailable. Contact FIXTRIX for help.</p>';
    if(store?.channels?.sms) content+='<label class="consent"><input type="checkbox" name="sms"> SMS repair updates</label>';
    if(store?.channels?.whatsapp) content+='<label class="consent"><input type="checkbox" name="whatsapp"> WhatsApp repair updates</label>';
    if(store?.channels?.sms || store?.channels?.whatsapp) content+='<p>For text updates, include the country code with your phone number.</p>';
@@ -649,7 +658,7 @@ app.addEventListener('submit',async e=>{
  if(draft!==b)return;
  if(b.step===6){
    if(connected){
-     const saved=await api('book',{pin:fields.pin,email:b.email,name:b.name,phone:store.mobile||b.phone,model:modelName(),device:b.type,storage:b.storage,service:b.service,description:(b.otherIssue||'').trim(),slot:b.day+' '+b.time,method:b.way,address:b.address,destination:b.destination,authorized:!!fields.authorized,sms:!!fields.sms,whatsapp:!!fields.whatsapp,expectedAmount:serviceFor()?.amount});
+     const saved=await api('book',{code:fields.code,pin:fields.pin,email:b.email,name:b.name,phone:store.mobile||b.phone,model:modelName(),device:b.type,storage:b.storage,service:b.service,description:(b.otherIssue||'').trim(),slot:b.day+' '+b.time,method:b.way,address:b.address,destination:b.destination,authorized:!!fields.authorized,sms:!!fields.sms,whatsapp:!!fields.whatsapp,expectedAmount:serviceFor()?.amount});
      draft.id=saved.id;
      if(!store.email)store={...store,email:b.phone,mobile:b.phone};
    }else{
