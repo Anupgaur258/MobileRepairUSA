@@ -20,6 +20,7 @@
   line-height: 1.6;
 }
 .fx input:not([type="checkbox"], [type="radio"]),
+.fx textarea,
 .fx select {
   width: 100%;
   padding: 13px;
@@ -30,6 +31,7 @@
   font-size: 16px;
   margin: 5px 0;
 }
+.fx textarea { min-height: 96px; resize: vertical; font: inherit; font-size: 16px; }
 .fx button,
 .hours span {
   display: inline-block;

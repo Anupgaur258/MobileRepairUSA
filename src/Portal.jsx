@@ -3,6 +3,7 @@ import "./portal.css";
 import { articles, devices } from "./shop.js";
 function Login({run,recovery}) {
  const [mode,setMode]=useState("pinLogin");
+ const [pinSent,setPinSent]=useState(false);
  const legacy=mode==="login",reset=mode==="pinReset";
  return <form className="fx" onSubmit={e=>{
    e.preventDefault();
@@ -10,14 +11,11 @@ function Login({run,recovery}) {
    run(mode,values);
  }}>
  <h3>{legacy?"Existing email account":reset?"Reset PIN":"My bookings"}</h3>
- {legacy?<><label>Email<input name="email" type="email" required/></label><label>Password<input type="password" name="password" required/></label></>:<>
- <label>Registered mobile<input type="tel" name="phone" autoComplete="tel" required/></label>
- {reset&&<><button type="button" onClick={e=>run("pinSend",{phone:e.currentTarget.form.elements.phone.value})}>Request SMS code</button><label>SMS code<input name="code" inputMode="numeric" autoComplete="one-time-code" required/></label></>}
- <label>{reset?"New six-digit PIN":"Six-digit PIN"}<input name="pin" type="password" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required autoComplete={reset?"new-password":"current-password"}/></label></>}
- <button>{reset?"Reset and sign in":"Sign in"}</button>
- <button type="button" className="soft" onClick={()=>setMode(legacy||reset?"pinLogin":"login")}>{legacy||reset?"Mobile sign in":"Use existing email account"}</button>
- {!legacy&&!reset&&(recovery?<button type="button" className="soft" onClick={()=>setMode("pinReset")}>Forgot PIN?</button>:<p>SMS reset is unavailable. <a href="/contact">Contact FIXTRIX</a> for help.</p>)}
- <a href="/booking">First visit? Create a PIN when booking</a>
+ {legacy?<><label>Email<input name="email" type="email" required/></label><label>Password<input type="password" name="password" required/></label></>:reset?<><label>Account mobile<input name="phone" type="tel" autoComplete="tel" required/></label><button type="button" className="soft" onClick={e=>run("pinSend",{phone:e.currentTarget.form.elements.phone.value},()=>setPinSent(true))}>Send SMS reset code</button>{pinSent&&<><label>SMS code<input name="code" inputMode="numeric" autoComplete="one-time-code" required/></label><label>New six-digit PIN<input name="pin" type="password" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required autoComplete="new-password"/></label><button>Reset PIN and track repairs</button></>}</>:<label>Six-digit PIN<input name="pin" type="password" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required autoComplete="current-password"/></label>}
+ {!reset&&<button>{legacy?"Sign in":"Track repairs"}</button>}
+ <button type="button" className="soft" onClick={()=>{setMode(legacy||reset?"pinLogin":"login");setPinSent(false);}}>{legacy||reset?"Use PIN only":"Use existing email account"}</button>
+ {!legacy&&!reset&&recovery&&<button type="button" className="soft" onClick={()=>{setMode("pinReset");setPinSent(false);}}>Forgot PIN? Reset by SMS</button>}
+ {!legacy&&!reset&&<a href="/booking">New repair? Submit a booking</a>}
  </form>;
 }
 function Schedule({ slots }) {
@@ -84,6 +82,10 @@ export function Booking({ store, device, setDevice, service, setService }) {
         onSubmit={(e) => {
           e.preventDefault();
           const fields = Object.fromEntries(new FormData(e.target));
+          if (!fields.phone?.trim() && !fields.email?.trim()) {
+            window.alert("Add a phone number or email address so the shop can contact you.");
+            return;
+          }
           run(
             "book",
             {
@@ -94,9 +96,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
               service: item?.id,
             },
             (result) =>
-              location.assign(
-                "/tracking?booked=" + encodeURIComponent(result.id),
-              ),
+              location.assign(result.whatsappUrl || "/tracking?booked=" + encodeURIComponent(result.id)),
           );
         }}
       >
@@ -188,7 +188,7 @@ export function Booking({ store, device, setDevice, service, setService }) {
         {
           <label>
             {pickup ? "Pickup address" : "Service address"}
-            <input name="address" required />
+            <textarea name="address" required maxLength={300} rows={3} placeholder="Street, city, state and ZIP code" />
           </label>
         }
         <label>
@@ -201,14 +201,12 @@ export function Booking({ store, device, setDevice, service, setService }) {
         </label>
         <label>
           Phone
-          <input name="phone" type="tel" required placeholder="+1…" />
+          <input name="phone" type="tel" placeholder="+1…" />
         </label>
-        {shop.channels?.sms && <label>
-          <input type="checkbox" name="sms" /> Send SMS updates
-        </label>}
-        {shop.channels?.whatsapp && <label>
-          <input type="checkbox" name="whatsapp" /> Send WhatsApp updates
-        </label>}
+        <label>
+          Email (provide phone or email)
+          <input name="email" type="email" autoComplete="email" />
+        </label>
         <label>
           <input type="checkbox" required name="authorized" /> I authorize
           inspection and accept the{" "}
@@ -217,22 +215,12 @@ export function Booking({ store, device, setDevice, service, setService }) {
           </a>
           . I’ll approve repair costs separately.
         </label>
-        {shop.payments && item && (
-          <label>
-            <input type="checkbox" name="deposit" /> Pay a $
-            {Math.min(25, item.amount).toFixed(2)} deposit through Stripe after
-            reserving my slot. This counts toward my final bill.
-          </label>
-        )}
         {shop.staff ? (
           <p>Staff session active.</p>
-        ) : shop.email ? (
-          <button>Request appointment →</button>
         ) : (
-          <p>Sign in below to submit your request.</p>
+          <button>Request appointment →</button>
         )}
       </form>
-      {!shop.email && <Login run={run} recovery={shop.pinRecovery} />}
     </div>
   );
 }
@@ -386,6 +374,7 @@ function Repair({ j, shop, run, offline }) {
         <LiveTrip j={j} offline={offline} />
       )}
       <p>{j.address} {j.description && <><br/>{j.description}</>}</p>
+      {j.status === "Out for pickup" && j.pickupCode && <p className="estimate"><b>Pickup confirmation code: {j.pickupCode}</b><br/>Give this four-digit code to the assigned rider when they collect your device.</p>}
       {j.status.startsWith("Arrived") && (
         <p className="estimate">
           {j.rider} has arrived at {j.address}.
@@ -413,26 +402,6 @@ function Repair({ j, shop, run, offline }) {
         <button onClick={() => act("approve", { quote: j.quote })}>
           Approve ${j.quote} and authorize repair
         </button>
-      )}
-      {shop.payments &&
-        !["Requested", "Cancelled", "Rejected", "Completed"].includes(
-          j.status,
-        ) &&
-        paid < (j.approved ? j.quote : Math.min(j.estimate, 25)) && (
-          <button onClick={() => act("pay")}>
-            {j.approved ? "Pay balance" : "Pay deposit"} $
-            {((j.approved ? j.quote : Math.min(25, j.estimate)) - paid).toFixed(
-              2,
-            )}
-          </button>
-        )}
-      {j.checkout && (
-        <>
-          <button onClick={() => act("sync")}>Refresh payment</button>
-          <button className="soft" onClick={() => act("expire")}>
-            Close unpaid checkout
-          </button>
-        </>
       )}
       {invoice && (
         <details>
@@ -531,15 +500,13 @@ export function Portal({ store }) {
       ) && (
         <p className="estimate" role="status">
           Request received. Your appointment is awaiting confirmation.
-          {new URLSearchParams(location.search).get("checkout") === "retry" &&
-            " Checkout could not open. Retry the deposit below without booking again."}
         </p>
       )}
-      {!shop.email ? (
+      {!shop.email && !shop.guest ? (
         <Login run={run} recovery={shop.pinRecovery} />
       ) : (
         <>
-          <p>{shop.email}</p>
+          <p>{shop.mobile ? "Signed in with PIN" : shop.email}</p>
           {shop.guest && <p>Guest tracking stays in this browser for 30 days from your first booking. Save your repair ID before signing out.</p>}
           {!shop.staff && (
             <small>
