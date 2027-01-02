@@ -76,7 +76,7 @@ const faqList = [
   ],
   [
     "Do repairs include a warranty?",
-    "Eligible repairs include a limited one-year workmanship and parts warranty. Coverage and exclusions are provided with your final repair authorization.",
+    "Display and battery repairs have a 6-month limited warranty from handover. Physical damage is not covered.",
   ],
 ];
 const mainNav = [
@@ -242,7 +242,7 @@ function App() {
 
             <section className="trust-strip">
               <div>
-                <ShieldCheck size={18} /> one-year repair warranty
+                <ShieldCheck size={18} /> 6-month display and battery warranty
               </div>
               <i />
               <div>
@@ -359,7 +359,7 @@ function App() {
                   </div>
                   <h3>Back in your hands</h3>
                   <p>
-                    Collect your repaired device with a clear warranty and care
+                    Collect your repaired device with applicable warranty and care
                     guidance.
                   </p>
                 </article>

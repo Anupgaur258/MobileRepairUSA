@@ -142,30 +142,6 @@ export function Booking({ store, device, setDevice, service, setService }) {
           </label>
         )}
         <label>
-          Storage
-          <select name="storage" required defaultValue="">
-            <option disabled value="">
-              Choose capacity
-            </option>
-            {[
-              "32 GB",
-              "64 GB",
-              "128 GB",
-              "256 GB",
-              "512 GB",
-              "1 TB",
-              "2 TB",
-              "Other / Unsure",
-            ].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <small>
-          Choose the closest match. Models and capacities are subject to
-          confirmation.
-        </small>
-        <label>
           Repair needed
           <select
             value={item?.id || ""}
@@ -341,7 +317,7 @@ function Repair({ j, shop, run, offline }) {
     "Repair total " + usd(invoice.totalCents),
     "Paid at handover " + usd(invoice.paidCents),
     "Balance at handover " + usd(invoice.totalCents - invoice.paidCents),
-    "Warranty through " + invoice.warranty,
+    invoice.warranty ? (invoice.warrantyPart || "Repair") + " warranty through " + invoice.warranty : "No display or battery warranty applies.",
   ].join("\n");
   const receipts = [
     "FIXTRIX • Tacoma, WA",
@@ -350,7 +326,6 @@ function Repair({ j, shop, run, offline }) {
     j.name,
     j.email,
     j.model,
-    j.storage,
     j.issue,
     j.slot + " PT",
     (j.quote ?? j.estimate) == null ? "Quote after inspection" : "Total $" + (j.quote ?? j.estimate),
@@ -360,7 +335,7 @@ function Repair({ j, shop, run, offline }) {
       ? "Warranty certificate • covered through " +
         j.warranty +
         " • " +
-        articles["Warranty policy"]
+        (j.warrantyPart ? j.warrantyPart + ". " + articles["Warranty policy"] : "Original warranty terms apply.")
       : "",
   ].join("\n");
   return (
@@ -376,7 +351,7 @@ function Repair({ j, shop, run, offline }) {
         • {j.id}
       </b>
       <h3>
-        {j.device} {j.model} · {j.storage}
+        {j.device} {j.model}
       </h3>
       <p>
         Booked {new Date(j.authorized || j.history[0]?.at).toLocaleDateString()}<br/>{j.slot} PT · {j.method} · {j.issue}

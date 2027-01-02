@@ -6,10 +6,10 @@ import { readFileSync, existsSync } from "node:fs";
   assert.ok(!existsSync("dist/services/index.html"));
   assert.match(html, /<main class="w" id="app"><\/main>/);
   assert.match(html, /<html lang="en" data-connected>/);
-  assert.ok(html.includes("How much storage?"));
+  assert.doesNotMatch(html,/How much storage|name="storage"|data-k="storage"/);
   assert.ok(html.includes("Confirm booking"));
   assert.doesNotMatch(html, /#admin|href=["']\/admin|Your approved legal text|localhost:/i);
-  assert.match(html,/One-year limited warranty/);
+  assert.match(html,/6-month display and battery warranty/);
   assert.doesNotMatch(html,/<textarea[^>]*name="otherIssue"[^>]*required/);
 }
 for (const page of ["index", "customer"]) {

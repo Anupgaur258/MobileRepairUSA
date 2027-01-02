@@ -46,11 +46,11 @@ export const articles = {
   "Privacy policy":
     "We use contact details, device information, inspection images and support messages to schedule and document repairs. Payment details go to Stripe during online checkout. Contact us to request access, correction or deletion. Never submit device passcodes.",
   "Terms & conditions":
-    "A request reserves a time pending staff confirmation. Back up your device before handoff. Inspection and repair are authorized separately. The final quote replaces the online estimate only after approval.",
+    "A request reserves a time pending staff confirmation. Back up your device before handoff. Inspection and repair are authorized separately. The final quote replaces the online estimate only after approval. Display and battery repairs have a 6-month limited warranty from handover. Physical damage is not covered.",
   "Refund policy":
     "Cancel before inspection in your portal. For paid bookings, request a refund in the repair message thread. Staff review and issue eligible refunds to the original payment method. Cancellation alone does not issue a refund.",
   "Warranty policy":
-    "Our one-year limited warranty covers defects in replaced parts or workmanship. New damage and unrelated faults are excluded. Send your repair ID and describe the issue through your portal.",
+    "For 6 months from handover, we will fix defects in our display or battery repairs at no charge. Only the repaired display or battery is covered. Physical damage, including cracks, drops and impact damage, is not covered. Liquid damage, normal wear and unrelated faults are also excluded. Contact FIXTRIX with your repair ID for help.",
   "Battery care guide":
     "Look at battery health and daily usage together. A single app can account for sudden drain. Compare a few normal days after updating apps. If runtime stays short or the phone shuts down with charge left, book a battery diagnostic.",
   "Device data guide":
