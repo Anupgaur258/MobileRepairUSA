@@ -993,7 +993,6 @@ V.home=()=>`<div class="hero sec"><div><h1>FIXTRIX phone, tablet and laptop repa
   <img src="/assets/fixtrix-devices-hd.jpg" width="2172" height="724" decoding="async" alt="Gaming consoles and controllers, laptop, smartphones, tablet, headphones, handheld console and desktop PC">
   <a class="device-pickup" href="#pickup">${icon('pickup')}Pickup in Tacoma and nearby cities ${icon('next')}</a>
 </section>`
-+`<section class="sec"><h2>Repair services</h2>${repairCards()}</section>`
 +journey()
 +grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],])+locationsPanel()
 +(store?.reviews?.length ? grid('Customer reviews',store.reviews.slice(0,3).map(text=>['report','Repair feedback',clean(text)])) : '')
