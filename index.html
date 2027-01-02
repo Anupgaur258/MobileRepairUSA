@@ -310,6 +310,26 @@ footer .logo b,footer a .ico,.dock [aria-current],.dock [aria-expanded=true]{col
 .city-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:0 0 18px}.city-list a{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 14px;border:1px solid #e4e9f0;border-radius:12px;background:#f0f5fb;color:#173c63;font-size:14px;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}.city-list a:hover{background:#e5effb;border-color:#c8d9ed;transform:translateY(-1px)}.city-list a:focus-visible{outline:3px solid #1769ff;outline-offset:2px}.city-list svg{flex:none;width:17px;height:17px}.coverage svg{vertical-align:middle;color:#c65328}.city-map{position:relative;overflow:hidden;aspect-ratio:2.7/2;max-width:760px;border-radius:18px;background:#e2ecf1;margin:0 auto 10px}.city-map a{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 1px 2px #fff)}.city-map a svg{display:block;width:24px;height:26px;color:#b43d12;stroke:white;stroke-width:1}.city-map a:is(:hover,:focus-visible){z-index:2;scale:1.15}
 @media(max-width:600px){.city-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.city-list a{min-height:46px;padding:10px;font-size:13px;gap:8px}}
 @media(max-width:359px){.city-list{grid-template-columns:1fr}}
+.device-showcase{overflow:hidden;border-radius:26px;background:#0b1120;color:#fff;text-align:center}
+.device-showcase .device-title{padding:clamp(22px,3vw,44px) 12px 6px;background:linear-gradient(transparent,#111b2b),linear-gradient(120deg,#111824,#10192c 55%,#38242a)}
+.device-showcase h2 .accent{color:#ffad7c}
+.device-title small{color:#ffad7c;font-weight:700;letter-spacing:.19em;font-size:11px}
+.device-showcase h2{font-size:clamp(24px,3.5vw,46px);line-height:1.14;letter-spacing:-.035em;color:white;margin:9px 0 0}
+.device-showcase img{display:block;width:100%;height:auto}
+.device-lineup{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 3%;background:linear-gradient(#111b2b,#0b1120)}
+.device-lineup a{display:grid;justify-items:center;gap:8px;align-content:center;color:#f4f7fc;text-decoration:none;font-weight:600;font-size:clamp(12px,1.2vw,16px);padding:12px 2px;border-radius:12px}
+.device-lineup .ico{width:30px;height:30px;color:#ffb389;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.device-lineup a:is(:hover,:focus-visible){background:#ffffff12;color:#ffb389}
+.device-pickup{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid #ffffff24;padding:17px 14px;color:#ffbc94;text-decoration:none;font-weight:600;font-size:14px}
+.device-pickup:hover{text-decoration:underline}
+.device-pickup .ico{flex:none;width:19px;height:19px}
+@media(max-width:680px){
+ .device-showcase{border-radius:18px}
+ .device-lineup{grid-template-columns:repeat(3,1fr);padding:8px}
+ .device-lineup .ico{width:24px;height:24px}
+ .device-lineup a{padding:10px 0;font-size:11px;gap:5px}
+ .device-pickup{font-size:12px;gap:7px}
+}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <linearGradient id="alloy" x2=".93" y2=".45"><stop stop-color="#fff"/><stop offset=".22" stop-color="#bbc3cc"/><stop offset=".62" stop-color="#f0f1ee"/><stop offset="1" stop-color="#90989f"/></linearGradient>
@@ -532,7 +552,7 @@ const repairCards=()=>`<div class="repair-grid">${repairTypes.map(([art,title,co
     <span class="repair-link">Book repair ${icon('next')}</span>
   </a>`).join('')}</div>`;
 app.addEventListener('click',event=>{
-  const card=event.target.closest('.repair-card');
+  const card=event.target.closest('[data-device]');
   if(site&&(card||event.target.closest('[data-service]')))try{
    sessionStorage.setItem('repair-choice',JSON.stringify({at:Date.now(),type:card?.dataset.device,service:event.target.closest('[data-service]')?.dataset.service}))
   }catch{}
@@ -962,6 +982,19 @@ function locationsPanel(){
  <small>Map markers show approximate service locations, not exact boundaries. <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a></small></section>`;
 }
 V.home=()=>`<div class="hero sec"><div><h1>FIXTRIX phone, tablet and laptop repair</h1><p>Phone, tablet and laptop repairs in Tacoma. Get an estimate, book a time and track your repair.</p><a class="btn" href="#book">Book repair</a> <a class="btn alt" href="#pricing">Pricing</a></div><div class="fan" aria-hidden="true">${pic("blue")}${pic("orange")}${pic("silver")}</div></div>`
++`<section class="sec device-showcase" aria-labelledby="devices-heading">
+  <div class="device-title"><small>FIXTRIX DEVICE REPAIR</small><h2 id="devices-heading">Choose your device</h2></div>
+  <div class="device-lineup">
+    <a href="#book" data-device="">${icon('phone')}Phones</a>
+    <a href="#book" data-device="iPad or tablet">${icon('tablet')}Tablets</a>
+    <a href="#book" data-device="Laptop">${icon('laptop')}Laptops</a>
+    <a href="#book" data-device="Other electronics">${icon('console')}Consoles</a>
+    <a href="#book" data-device="Other electronics"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="11" rx="1.5"/><path d="M8.5 16v4M5 20h7"/><rect x="17" y="3" width="5" height="17" rx="1"/><path d="M19.5 6h.01"/></svg>Desktop PCs</a>
+    <a href="#book" data-device="Other electronics"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>Headphones</a>
+  </div>
+  <img src="/assets/fixtrix-devices-hd.jpg" width="2172" height="724" decoding="async" alt="Gaming consoles and controllers, laptop, smartphones, tablet, headphones, handheld console and desktop PC">
+  <a class="device-pickup" href="#pickup">${icon('pickup')}Pickup in Tacoma and nearby cities ${icon('next')}</a>
+</section>`
 +`<section class="sec"><h2>Repair services</h2>${repairCards()}</section>`
 +journey()
 +grid('Why FIXTRIX',[['report','Repair ID','Each device is tracked'],['check','Clear approval','You see the price first'],])+locationsPanel()
