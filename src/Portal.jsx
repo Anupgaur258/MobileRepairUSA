@@ -72,10 +72,19 @@ function Schedule({ slots }) {
 }
 export function Booking({ store, device, setDevice, service, setService }) {
   const { shop, run } = store;
+  const [saved, setSaved] = useState(null);
   const [model, select] = useState(""),
     [pickup, toggle] = useState(false);
   const selected = devices[device].includes(model) ? model : devices[device][0];
   const item = shop.services.find((s) => s.id === service) || shop.services[0];
+  if (saved) return (
+    <div className="booking-form fx" role="status">
+      <h2>Request saved · {saved.id}</h2>
+      <p>Review the draft and tap Send to email fixtrix42@gmail.com.</p>
+      {saved.emailUrl && <a href={saved.emailUrl}>Open email draft</a>}
+      <a href={"/tracking?booked=" + encodeURIComponent(saved.id)}>Track repair</a>
+    </div>
+  );
   return (
     <div className="booking-form fx">
       <form
@@ -95,8 +104,10 @@ export function Booking({ store, device, setDevice, service, setService }) {
               model: fields.custom || selected,
               service: item?.id,
             },
-            (result) =>
-              location.assign(result.whatsappUrl || "/tracking?booked=" + encodeURIComponent(result.id)),
+            (result) => {
+              setSaved(result);
+              if (result.emailUrl) location.assign(result.emailUrl);
+            },
           );
         }}
       >
